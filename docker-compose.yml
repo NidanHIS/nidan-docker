@@ -311,7 +311,7 @@ services:
       ORTHANC_USERNAME: "${ORTHANC_USERNAME:-nidan}"
       ORTHANC_PASSWORD: "${ORTHANC_PASSWORD:-nidan}"
       # Dynamic Webhook to CIS
-      ORTHANC_WEBHOOK_URL: "http://${CIS_HOST:-nidan-cis}:${CIS_PORT:-8081}/internal/orthanc/webhook"
+      ORTHANC_WEBHOOK_URL: "http://${CIS_HOST:-nidan-cis}:${CIS_PORT:-8081}/orthanc/webhook"
       ORTHANC_WEBHOOK_SECRET: "${ORTHANC_WEBHOOK_SECRET:-sample-orthanc-webhook}"
     networks:
       - nidan-network
