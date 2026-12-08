@@ -1,0 +1,10 @@
+# UI-check-nidan build: the published NidanEHR frontend image with the Phase 1
+# config (config-core_demo.json from this branch) baked in.
+#
+# It reuses the already-built SPA from BASE_IMAGE, so it takes seconds and does
+# not change any app versions. Only the frontend config file is replaced.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.ui-check.yml build openmrs-frontend
+ARG BASE_IMAGE=trigonaltechnology/openmrs-frontend:latest
+FROM ${BASE_IMAGE}
+COPY config-core_demo.json /usr/share/nginx/html/config-core_demo.json

@@ -84,25 +84,23 @@
       },
       "patient-chart-summary-dashboard-slot": {
         "add": [
-          "attachments-overview-widget",
           "patient-orders-dashboard",
-          "allergies-details-widget",
-          "immunization-overview-widget"
+          "allergies-details-widget"
         ],
-        "order": [
+        "remove": [
           "vitals-overview-widget",
           "biometrics-overview-widget",
+          "past-medications-widget"
+        ],
+        "order": [
           "active-forms-overview-widget",
-          "visit-overview-widget",
-          "encounter-overview-widget",
           "diagnosis-overview-widget",
           "conditions-overview-widget",
-          "active-medications-widget",
-          "past-medications-widget",
           "allergies-details-widget",
+          "active-medications-widget",
           "patient-orders-dashboard",
-          "immunization-overview-widget",
-          "attachments-overview-widget"
+          "visit-overview-widget",
+          "encounter-overview-widget"
         ]
       }
     }
@@ -147,12 +145,25 @@
       "defaultTransitionStatus": "ca7494ae-437f-4fd0-8aae-b88b9a2ba47d"
     },
     "visitQueueNumberAttributeUuid": "fe02b073-0b36-4e72-8aa8-27b2de6c4cb1",
-    "defaultFacilityUrl": ""
+    "defaultFacilityUrl": "",
+    "extensionSlots": {
+      "service-queues-metrics-slot": {
+        "order": [
+          "metrics-card-waiting-patients",
+          "metrics-card-average-wait-time",
+          "metrics-card-todays-patients",
+          "metrics-card-my-patients",
+          "metrics-card-active-patients",
+          "metrics-card-checked-in-patients",
+          "metrics-card-admitted-patients"
+        ]
+      }
+    }
   },
   "@openmrs/esm-styleguide": {
-    "Brand color #3": "#0082A8",
-    "Brand color #1": "#006D8F",
-    "Brand color #2": "#003B5C",
+    "Brand color #3": "#1590AE",
+    "Brand color #1": "#0E7490",
+    "Brand color #2": "#063F52",
     "implementationName": "NidanEHR"
   },
   "@kenyaemr/esm-imaging-orders-app": {
@@ -161,11 +172,13 @@
       "radiologyOrderTypeUuid": "c19c8e82-8b8d-4b4e-b1ff-3f09890b2db3"
     },
     "radiologyReportFormUuid": "052e2315-ffcc-36bd-a6ce-6851a9414361",
-    "ohifViewerUrl": "/ohif/viewer"
+    "ohifViewerUrl": "/ohif/viewer",
+    "radiologyPrivilege": "Get Radiology"
   },
   "@kenyaemr/esm-procedure-orders-app": {
     "procedureConceptSetUuid": "0c3019b0-9bd3-4bc7-8e2c-e6230c31ed18",
-    "procedureReportFormUuid": "dc3c02db-26b5-3731-8288-0319e5a33109"
+    "procedureReportFormUuid": "dc3c02db-26b5-3731-8288-0319e5a33109",
+    "procedurePrivilege": "Get Procedures"
   },
   "@kenyaemr/esm-medical-supply-orders-app": {
     "medicalSupplyConceptSetUuid": "095befe9-ff7c-4eba-bbd8-37b055f52e7d",
@@ -282,6 +295,16 @@
       "homepage-dashboard-slot": {
         "remove": [
           "patient-lists-dashboard-link"
+        ],
+        "order": [
+          "service-queues-dashboard-link",
+          "clinical-appointments-dashboard-link",
+          "laboratory-dashboard-link",
+          "radiology-dashboard-link",
+          "procedure-dashboard-link",
+          "ward-dashboard-link",
+          "notification-dashboard-link",
+          "orderset-dashboard-link"
         ]
       }
     }

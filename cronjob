@@ -1,1 +1,3 @@
 * * * * * cd <nidan-docker path> && /bin/bash ./backup_bahmni_standard.sh >> /var/log/bahmni-backup.log 2>&1
+# Nightly 01:30: end service-queue entries stuck for more than 24h (dry run unless APPLY=1)
+30 1 * * * cd <nidan-docker path> && APPLY=1 /bin/bash ./scripts/close-stale-queue-entries.sh >> /var/log/nidan-queue-cleanup.log 2>&1

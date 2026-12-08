@@ -1,0 +1,14 @@
+# UI-check-nidan overlay: run the openmrs-frontend image with the Phase 1 config
+# baked in (built from openmrs/frontend/Dockerfile.ui-check), tagged separately
+# so the stock trigonaltechnology/openmrs-frontend:latest image is untouched.
+#
+#   docker compose -f docker-compose.yml -f docker-compose.ui-check.yml up -d --build --no-deps openmrs-frontend
+#
+# To go back to the stock image:
+#   docker compose up -d --no-deps openmrs-frontend
+services:
+  openmrs-frontend:
+    build:
+      context: ./openmrs/frontend
+      dockerfile: Dockerfile.ui-check
+    image: nidan/openmrs-frontend:ui-check-nidan
