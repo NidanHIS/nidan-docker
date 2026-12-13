@@ -3,6 +3,12 @@
     "restrictByVisitLocationTag": true,
     "showUpcomingAppointments": true,
     "extensionSlots": {
+      "patient-info-slot": {
+        "remove": ["patient-vitals-info"]
+      },
+      "patient-chart-vitals-slot": {
+        "add": ["patient-vitals-info"]
+      },
       "patient-chart-dashboard-slot": {
         "remove": [
           "allergies-summary-dashboard",
@@ -82,22 +88,26 @@
       "action-menu-patient-chart-items-slot": {
         "order": ["order-basket-action-menu"]
       },
+      "nidan-items-preload-slot": {
+        "add": [
+          "conditions-overview-widget"
+        ]
+      },
       "patient-chart-summary-dashboard-slot": {
         "add": [
-          "patient-orders-dashboard",
-          "allergies-details-widget"
+          "patient-orders-dashboard"
         ],
         "remove": [
           "vitals-overview-widget",
           "biometrics-overview-widget",
-          "past-medications-widget"
+          "past-medications-widget",
+          "conditions-overview-widget",
+          "active-medications-widget"
         ],
         "order": [
+          "nidan-items-overview",
           "active-forms-overview-widget",
           "diagnosis-overview-widget",
-          "conditions-overview-widget",
-          "allergies-details-widget",
-          "active-medications-widget",
           "patient-orders-dashboard",
           "visit-overview-widget",
           "encounter-overview-widget"
@@ -229,6 +239,9 @@
     "medicalSupplyConceptSetUuid": "095befe9-ff7c-4eba-bbd8-37b055f52e7d"
   },
   "@openmrs/esm-patient-orders-app": {
+    "Translation overrides": {
+      "en": { "selectOrderType": "Order type" }
+    },
     "orderEncounterType": "39da3525-afe4-45ff-8977-c53b7b359158",
     "careSettingUuid": "6f0c9a92-6f24-11e3-af88-005056821db0",
     "showPrintButton": false,

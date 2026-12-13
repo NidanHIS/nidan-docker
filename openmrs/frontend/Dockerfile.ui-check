@@ -1,10 +1,45 @@
-# UI-check-nidan build: the published NidanEHR frontend image with the Phase 1
-# config (config-core_demo.json from this branch) baked in.
+# UI-check-nidan build: the published NidanEHR frontend image plus
+#   1. the Phase 1 config (config-core_demo.json from this branch), and
+#   2. the Nidan doctor-UX redesign, made inside the platform apps themselves
+#      (forks/<app>, see ux-review/preview.html): Service queues = doctor queue,
+#      patient chart = consultation screen.
 #
-# It reuses the already-built SPA from BASE_IMAGE, so it takes seconds and does
-# not change any app versions. Only the frontend config file is replaced.
+# Each fork's dist/ (build it first: `npm run build` inside forks/<app>) is
+# copied next to the stock app under a "-ux" folder, and importmap.json /
+# routes.registry.json are pointed at it. Nothing else in the image changes.
 #
 #   docker compose -f docker-compose.yml -f docker-compose.ui-check.yml build openmrs-frontend
 ARG BASE_IMAGE=trigonaltechnology/openmrs-frontend:latest
-FROM ${BASE_IMAGE}
+
+FROM ${BASE_IMAGE} AS base
+
+FROM node:22-alpine AS forks
+WORKDIR /work
+COPY --from=base /usr/share/nginx/html/importmap.json /usr/share/nginx/html/routes.registry.json ./
+COPY forks/ ./forks/
+RUN node -e ' \
+  const fs = require("fs"), path = require("path"); \
+  const im = JSON.parse(fs.readFileSync("importmap.json")); \
+  const rr = JSON.parse(fs.readFileSync("routes.registry.json")); \
+  const stamp = Date.now(); \
+  for (const d of fs.readdirSync("forks")) { \
+    const dir = path.join("forks", d), dist = path.join(dir, "dist"); \
+    if (!fs.existsSync(dist)) continue; \
+    const pkg = JSON.parse(fs.readFileSync(path.join(dir, "package.json"))); \
+    const slug = pkg.name.replace(/^@/, "").replace("/", "-"); \
+    const folder = slug + "-" + pkg.version + "-ux"; \
+    fs.cpSync(dist, path.join("out", folder), { recursive: true }); \
+    const entry = fs.readdirSync(dist).find((f) => f === slug + ".js"); \
+    im.imports[pkg.name] = "./" + folder + "/" + entry + "?v=" + stamp; \
+    const routes = JSON.parse(fs.readFileSync(path.join(dist, "routes.json"))); \
+    rr[pkg.name] = Object.assign({}, routes, { version: pkg.version }); \
+    console.log("fork:", pkg.name, "->", folder); \
+  } \
+  fs.mkdirSync("out", { recursive: true }); \
+  fs.writeFileSync("out/importmap.json", JSON.stringify(im)); \
+  fs.writeFileSync("out/routes.registry.json", JSON.stringify(rr)); \
+'
+
+FROM base
+COPY --from=forks /work/out/ /usr/share/nginx/html/
 COPY config-core_demo.json /usr/share/nginx/html/config-core_demo.json
