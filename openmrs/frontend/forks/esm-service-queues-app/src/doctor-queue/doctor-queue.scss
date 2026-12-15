@@ -1,0 +1,604 @@
+// Doctor queue – NidanEHR redesign (ux-review/preview.html, screen ①)
+// Colour tokens follow the Nidan palette: brand teal, red = critical/allergy,
+// amber = abnormal/missing, green = done/normal.
+$font: 'Inter', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$mono: 'JetBrains Mono', ui-monospace, Menlo, monospace;
+$brand-700: #0b5f7a;
+$brand-600: #0e7490;
+$brand-500: #1590ae;
+$brand-100: #d6eef4;
+$brand-50: #eef7fa;
+$bg: #f4f6f9;
+$surface: #ffffff;
+$surface-2: #f8fafc;
+$line: #e3e8ef;
+$line-2: #cbd5e1;
+$ink: #0f172a;
+$ink-2: #334155;
+$muted: #64748b;
+$faint: #94a3b8;
+$crit: #dc2626;
+$crit-bg: #fef2f2;
+$crit-line: #fecaca;
+$warn: #b45309;
+$warn-bg: #fffbeb;
+$warn-line: #fde68a;
+$ok: #047857;
+$r: 10px;
+$sh-1: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04);
+
+.dq {
+  font-family: $font;
+  color: $ink;
+  background: $bg;
+  padding: 20px 24px 40px;
+  min-height: 100%;
+  font-size: 14px;
+  line-height: 1.45;
+  -webkit-font-smoothing: antialiased;
+
+  button {
+    font-family: $font;
+  }
+}
+
+.qhead {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+
+.pt {
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  margin: 0;
+  color: $ink;
+}
+
+.subt {
+  color: $muted;
+  font-size: 13px;
+}
+
+.headActions {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.linkBtn {
+  border: 0;
+  background: none;
+  color: $brand-700;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 6px 4px;
+
+  &:hover {
+    text-decoration: underline;
+  }
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.stat {
+  padding: 12px 14px;
+  cursor: pointer;
+  border: 1px solid $line;
+  background: $surface;
+  border-radius: $r;
+  text-align: left;
+  box-shadow: $sh-1;
+
+  &:disabled {
+    cursor: default;
+  }
+
+  &.on {
+    border-color: $brand-600;
+    box-shadow: 0 0 0 3px $brand-100;
+  }
+}
+
+.v {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: $ink;
+  font-variant-numeric: tabular-nums;
+
+  small {
+    font-size: 13px;
+    color: $muted;
+    font-weight: 500;
+  }
+}
+
+.critText {
+  color: $crit;
+}
+
+.sk {
+  color: $muted;
+  font-size: 12.5px;
+  font-weight: 500;
+}
+
+.qgrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 16px;
+  align-items: start;
+}
+
+.card {
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $r;
+  box-shadow: $sh-1;
+}
+
+.listCard {
+  overflow: hidden;
+}
+
+.toolbar {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  padding: 12px;
+  border-bottom: 1px solid $line;
+  flex-wrap: wrap;
+}
+
+.seg {
+  display: inline-flex;
+  border: 1px solid $line-2;
+  border-radius: 8px;
+  overflow: hidden;
+
+  button {
+    padding: 6px 11px;
+    font-size: 13px;
+    color: $ink-2;
+    border: 0;
+    border-right: 1px solid $line-2;
+    background: $surface;
+    cursor: pointer;
+
+    &:last-child {
+      border-right: 0;
+    }
+
+    span {
+      color: $muted;
+      margin-left: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    &.on {
+      background: $brand-50;
+      color: $brand-700;
+      font-weight: 600;
+    }
+  }
+}
+
+.input {
+  border: 1px solid $line-2;
+  border-radius: 8px;
+  padding: 7px 10px;
+  background: $surface;
+  min-width: 220px;
+  font: 13.5px $font;
+  color: $ink;
+
+  &:focus {
+    outline: 2px solid $brand-100;
+    border-color: $brand-600;
+  }
+}
+
+.hint {
+  margin-left: auto;
+  color: $muted;
+  font-size: 12.5px;
+}
+
+.empty {
+  padding: 32px 16px;
+  color: $muted;
+  text-align: center;
+  margin: 0;
+}
+
+.tbl {
+  width: 100%;
+  border-collapse: collapse;
+
+  th {
+    font-size: 11.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: $muted;
+    text-align: left;
+    font-weight: 600;
+    padding: 10px 12px;
+    border-bottom: 1px solid $line;
+    background: $surface-2;
+  }
+
+  td {
+    padding: 11px 12px;
+    border-bottom: 1px solid $line;
+    vertical-align: middle;
+  }
+}
+
+.row {
+  cursor: pointer;
+
+  &:hover td {
+    background: #fafcfe;
+  }
+
+  &.sel td {
+    background: $brand-50;
+  }
+
+  &.sel td:first-child {
+    box-shadow: inset 3px 0 0 $brand-600;
+  }
+
+  &.urgent td:first-child {
+    box-shadow: inset 3px 0 0 $crit;
+  }
+}
+
+.tok {
+  font-family: $mono;
+  font-weight: 500;
+  background: $surface-2;
+  border: 1px solid $line;
+  border-radius: 6px;
+  padding: 2px 6px;
+  font-size: 12px;
+}
+
+.pname {
+  font-weight: 600;
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.pmeta {
+  color: $muted;
+  font-size: 12px;
+}
+
+.reason {
+  max-width: 260px;
+  color: $ink-2;
+}
+
+.faint {
+  color: $faint;
+}
+
+.ready {
+  font-size: 12.5px;
+}
+
+.tick {
+  color: $ok;
+  font-weight: 700;
+}
+
+.wait {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.wOk {
+  color: $ok;
+}
+
+.wWarn {
+  color: $warn;
+}
+
+.wCrit {
+  color: $crit;
+}
+
+.act {
+  white-space: nowrap;
+  text-align: right;
+}
+
+.rowMenu {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 4px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid $line;
+  background: $surface-2;
+  color: $ink-2;
+  white-space: nowrap;
+
+  &.crit {
+    background: $crit-bg;
+    color: $crit;
+    border-color: $crit-line;
+    font-weight: 600;
+  }
+
+  &.warn {
+    background: $warn-bg;
+    color: $warn;
+    border-color: $warn-line;
+  }
+
+  &.block {
+    margin: 8px 0 12px;
+  }
+}
+
+.btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font-weight: 600;
+  font-size: 13.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.btnP {
+  background: $brand-600;
+  color: #fff;
+
+  &:hover {
+    background: $brand-700;
+    color: #fff;
+  }
+}
+
+.btnS {
+  background: $surface;
+  color: $ink-2;
+  border-color: $line-2;
+
+  &:hover {
+    background: $surface-2;
+    color: $ink;
+  }
+}
+
+.btnSm {
+  padding: 6px 12px;
+}
+
+.btnLg {
+  padding: 10px 18px;
+  font-size: 14.5px;
+}
+
+.now {
+  position: sticky;
+  top: 60px;
+  overflow: hidden;
+
+  h3 {
+    margin: 8px 0 2px;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+}
+
+.bar {
+  background: $brand-600;
+  color: #fff;
+  padding: 9px 14px;
+  font-weight: 600;
+  font-size: 13px;
+  display: flex;
+  justify-content: space-between;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  text-transform: none;
+}
+
+.in {
+  padding: 14px;
+}
+
+.label {
+  display: block;
+  font-size: 11.5px;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: $muted;
+  font-weight: 600;
+  margin-bottom: 3px;
+}
+
+.reasonBox {
+  background: $surface-2;
+  border: 1px solid $line;
+  border-radius: 8px;
+  padding: 10px;
+  margin: 12px 0;
+  font-size: 13.5px;
+}
+
+.vmini {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-bottom: 12px;
+
+  > div {
+    border: 1px solid $line;
+    border-radius: 8px;
+    padding: 6px 8px;
+    background: $surface;
+  }
+
+  b {
+    font-size: 14px;
+  }
+}
+
+.items {
+  margin: 4px 0 12px;
+}
+
+.item {
+  border: 1px solid $line;
+  border-radius: 8px;
+  padding: 8px 10px;
+  margin-bottom: 6px;
+  font-weight: 500;
+}
+
+.acts {
+  display: flex;
+  gap: 8px;
+  margin-top: 14px;
+
+  > :first-child {
+    flex: 1;
+  }
+}
+
+@media (max-width: 1100px) {
+  .qgrid {
+    grid-template-columns: 1fr;
+  }
+
+  .now {
+    position: static;
+  }
+
+  .hideSm {
+    display: none;
+  }
+}
+
+/* Mockup: "+ Add patient to queue" is a white outlined button, not Carbon's dark secondary. */
+.addBtn {
+  height: 38px;
+
+  svg {
+    fill: currentColor;
+  }
+}
+
+.scope {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+  font-size: 13px;
+  color: #52606b;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.refresh {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid $line-2;
+  border-radius: 8px;
+  background: $surface;
+  padding: 5px 10px;
+  font: 12.5px $font;
+  color: inherit;
+  opacity: 0.85;
+  cursor: pointer;
+  white-space: nowrap;
+
+  &:hover:not(:disabled) {
+    opacity: 1;
+  }
+
+  &:disabled {
+    cursor: default;
+  }
+}
+
+.refreshIcon {
+  display: inline-block;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.spin {
+  animation: dqspin 0.9s linear infinite;
+}
+
+@keyframes dqspin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.more {
+  display: block;
+  width: 100%;
+  border: 0;
+  border-top: 1px solid $line;
+  background: transparent;
+  padding: 10px;
+  font: 13px $font;
+  color: inherit;
+  cursor: pointer;
+
+  span {
+    color: $muted;
+  }
+
+  &:hover {
+    background: rgba(0, 0, 0, 0.03);
+  }
+}
+
+.note {
+  margin: 0;
+  padding: 8px 12px 12px;
+  color: $muted;
+  font-size: 12.5px;
+}

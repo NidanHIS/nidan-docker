@@ -1,0 +1,15 @@
+@use '@carbon/layout';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+.cardContainer {
+  background-color: $ui-02;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  padding: 0 layout.$spacing-05;
+  border-bottom: 1px solid $ui-03;
+  min-height: 3rem;
+  overflow-x: auto;
+  flex-wrap: nowrap;
+  gap: 0;
+}

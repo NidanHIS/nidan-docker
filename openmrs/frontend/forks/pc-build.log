@@ -1,0 +1,13 @@
+WARNING in ⚠ asset size limit: The following asset(s) exceed the recommended size limit (244.141 KiB). This can impact web performance.
+  │ Assets:
+  │   8144.16827c8d.js (477.920 KiB)
+  │   main.js (596.116 KiB)
+  │   5760.588e6779.js (1.685 MiB)
+  │   3590.22d23895.js (815.099 KiB)
+
+WARNING in ⚠ entrypoint size limit: The following entrypoint(s) combined asset size exceeds the recommended limit (244.141 KiB). This can impact web performance.
+  │ Entrypoints:
+  │   main (596.116 KiB)
+  │       main.js
+
+Rspack compiled with 2 warnings in 1.28 s

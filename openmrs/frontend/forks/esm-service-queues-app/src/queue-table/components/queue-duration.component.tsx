@@ -1,0 +1,41 @@
+import React, { useEffect, useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import dayjs from 'dayjs';
+
+interface QueueDurationProps {
+  startedAt: Date;
+  endedAt?: Date;
+}
+
+const QueueDuration: React.FC<QueueDurationProps> = ({ startedAt, endedAt }) => {
+  return <DurationString startedAt={startedAt} endedAt={endedAt} />;
+};
+
+function DurationString({ startedAt, endedAt }: QueueDurationProps) {
+  const { t } = useTranslation();
+
+  const [currentTime, setCurrentTime] = useState(dayjs());
+
+  useEffect(() => {
+    const handle = setInterval(() => setCurrentTime(dayjs()), 60000);
+    return () => clearInterval(handle);
+  }, []);
+
+  const referenceTime = endedAt ? dayjs(endedAt) : currentTime;
+  const totalMinutes = Math.max(0, referenceTime.diff(startedAt, 'minutes'));
+  const hours = Math.trunc(totalMinutes / 60);
+  const minutes = Math.trunc(totalMinutes % 60);
+
+  return (
+    <span>
+      {hours > 0
+        ? t('durationHoursMinutes', '{{hours}}h {{minutes}}m', {
+            hours,
+            minutes,
+          })
+        : t('durationMinutes', '{{minutes}}m', { minutes })}
+    </span>
+  );
+}
+
+export default QueueDuration;

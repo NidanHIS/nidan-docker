@@ -1,0 +1,438 @@
+// Itemized patient summary – NidanEHR redesign.
+// Same tokens as consult.scss: teal brand, red only for patient-safety items.
+$font: 'Inter', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$brand-700: #0b5f7a;
+$brand-600: #0e7490;
+$brand-100: #d6eef4;
+$brand-50: #eef7fa;
+$surface: #ffffff;
+$surface-2: #f8fafc;
+$line: #e3e8ef;
+$line-2: #cbd5e1;
+$ink: #0f172a;
+$ink-2: #334155;
+$muted: #64748b;
+$crit: #dc2626;
+$crit-bg: #fef2f2;
+$crit-line: #fecaca;
+$warn: #b45309;
+$warn-bg: #fffbeb;
+$warn-line: #fde68a;
+$ok: #047857;
+$ok-bg: #ecfdf5;
+$ok-line: #a7f3d0;
+$info: #1d4ed8;
+$info-bg: #eff6ff;
+$info-line: #bfdbfe;
+$r: 10px;
+$sh-1: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04);
+$sh-2: 0 8px 24px rgba(15, 23, 42, 0.1), 0 2px 6px rgba(15, 23, 42, 0.06);
+
+.items {
+  font-family: $font;
+  -webkit-font-smoothing: antialiased;
+  color: $ink;
+  font-size: 14px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  margin-bottom: 16px;
+}
+
+// List on its own, or list + detail card side by side.
+.split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+
+  &.withDetail {
+    grid-template-columns: minmax(0, 1.4fr) minmax(300px, 1fr);
+  }
+
+  @media (max-width: 900px) {
+    &.withDetail {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}
+
+.lists {
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $r;
+  box-shadow: $sh-1;
+  overflow: hidden;
+}
+
+.list + .list {
+  border-top: 1px solid $line;
+}
+
+.listHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 10px 16px 6px;
+}
+
+.listTitle {
+  margin: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $muted;
+}
+
+.count {
+  font-size: 11px;
+  font-weight: 600;
+  color: $brand-700;
+  background: $brand-50;
+  border-radius: 999px;
+  padding: 0 7px;
+  letter-spacing: 0;
+}
+
+.countNote {
+  font-size: 12px;
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+}
+
+.addBtn,
+.linkBtn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  color: $brand-600;
+  background: none;
+  border: 0;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+
+  &:hover {
+    background: $brand-50;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-600;
+    outline-offset: 1px;
+  }
+}
+
+// Empty section = one line, not a big card.
+.emptyLine {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 16px 12px;
+  color: $muted;
+  font-size: 13px;
+}
+
+.warnText {
+  color: $warn;
+  font-weight: 500;
+}
+
+.errText {
+  color: $crit;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 8px;
+}
+
+.row {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  font: inherit;
+  color: inherit;
+  background: none;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 7px 8px;
+  cursor: pointer;
+  min-height: 40px;
+
+  &:hover {
+    background: $surface-2;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-600;
+    outline-offset: -1px;
+  }
+}
+
+.rowSel,
+.rowSel:hover {
+  background: $brand-50;
+  border-color: $brand-100;
+}
+
+.rowDim .rowName {
+  color: $muted;
+  font-weight: 500;
+}
+
+.rowMain {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.rowName {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 55%;
+}
+
+.rowMeta {
+  color: $muted;
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.metaDate {
+  color: $muted;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.chev {
+  color: $line-2;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.rowSel .chev {
+  color: $brand-600;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  padding: 1px 8px;
+  font-size: 11.5px;
+  font-weight: 600;
+  border: 1px solid $line;
+  background: $surface-2;
+  color: $ink-2;
+  white-space: nowrap;
+
+  &.crit {
+    background: $crit-bg;
+    color: $crit;
+    border-color: $crit-line;
+  }
+  &.warn {
+    background: $warn-bg;
+    color: $warn;
+    border-color: $warn-line;
+  }
+  &.ok {
+    background: $ok-bg;
+    color: $ok;
+    border-color: $ok-line;
+  }
+  &.info {
+    background: $info-bg;
+    color: $info;
+    border-color: $info-line;
+  }
+  &.neutral {
+    color: $muted;
+  }
+}
+
+// ---------- Detail card ----------
+// The window scrolls under O3's fixed 3rem top bar, so pin the card below it.
+.detail {
+  position: sticky;
+  top: calc(var(--omrs-topnav-height, 3rem) + 12px);
+}
+
+.card {
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $r;
+  box-shadow: $sh-2;
+  display: flex;
+  flex-direction: column;
+  max-height: calc(100vh - 160px);
+  animation: slideIn 160ms ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.cardHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 14px 16px 10px;
+  border-bottom: 1px solid $line;
+}
+
+.cardKind {
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: $muted;
+}
+
+.cardTitle {
+  margin: 2px 0 0;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.3;
+}
+
+.cardBadges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.closeBtn {
+  font: inherit;
+  font-size: 22px;
+  line-height: 1;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 8px;
+  background: none;
+  color: $muted;
+  cursor: pointer;
+  flex: none;
+
+  &:hover {
+    background: $surface-2;
+    color: $ink;
+  }
+}
+
+.fields {
+  margin: 0;
+  padding: 8px 16px;
+  overflow: auto;
+}
+
+.field {
+  display: grid;
+  grid-template-columns: 110px minmax(0, 1fr);
+  gap: 12px;
+  padding: 7px 0;
+
+  & + & {
+    border-top: 1px dashed $line;
+  }
+
+  dt {
+    color: $muted;
+    font-size: 12.5px;
+  }
+
+  dd {
+    margin: 0;
+    color: $ink;
+    overflow-wrap: anywhere;
+  }
+}
+
+// One fixed place for actions, at the bottom of every card.
+.cardFoot {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 16px;
+  border-top: 1px solid $line;
+  background: $surface-2;
+  border-radius: 0 0 $r $r;
+}
+
+.spacer {
+  flex: 1;
+}
+
+.btn {
+  font: inherit;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 7px 14px;
+  min-height: 36px;
+  border: 1px solid transparent;
+  cursor: pointer;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-600;
+    outline-offset: 1px;
+  }
+}
+
+.btnP {
+  background: $brand-600;
+  color: #fff;
+
+  &:hover:not(:disabled) {
+    background: $brand-700;
+  }
+}
+
+.btnS {
+  background: $surface;
+  color: $brand-700;
+  border-color: $line-2;
+
+  &:hover:not(:disabled) {
+    background: $brand-50;
+  }
+}
+
+.btnDanger {
+  background: $surface;
+  color: $crit;
+  border-color: $crit-line;
+
+  &:hover:not(:disabled) {
+    background: $crit-bg;
+  }
+}

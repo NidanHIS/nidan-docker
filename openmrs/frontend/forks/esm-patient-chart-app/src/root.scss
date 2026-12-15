@@ -1,0 +1,97 @@
+@use '@carbon/colors';
+@use '@carbon/layout';
+@use '@carbon/type';
+
+// ─── Shared base ─────────────────────────────────────────────────────────────
+
+%chartWrapperBase {
+  display: flex;
+  position: relative;
+}
+
+// ─── Side-nav mode (default) ─────────────────────────────────────────────────
+
+.patientChartWrapper {
+  @extend %chartWrapperBase;
+
+  &>nav {
+    padding-bottom: layout.$spacing-09;
+    scrollbar-width: none;
+  }
+
+  :global(.cds--side-nav__overlay-active) {
+    background-color: transparent;
+  }
+}
+
+// ─── Desktop side-nav layout synchronization ──────────────────────────────────
+// Keep the Patient Chart transition consistent with the custom sidebar:
+// width: 3rem collapsed, width: 16rem expanded.
+// The expanded state is controlled by the Primary Navigation app on <body>.
+
+:global(body.omrs-breakpoint-gt-tablet) {
+  .patientChartWrapper {
+    margin-left: 3rem;
+    transition: margin-left 0.3s ease-in-out;
+  }
+}
+
+// Expanded side navigation
+:global(body.omrs-breakpoint-gt-tablet.omrs-left-nav-expanded) {
+  .patientChartWrapper {
+    margin-left: 16rem;
+  }
+}
+
+// ─── Tablet side-nav scrolling ────────────────────────────────────────────────
+
+:global(.omrs-breakpoint-lt-desktop) {
+  .patientChartWrapper {
+    :global(.cds--side-nav) {
+      height: calc(100vh - layout.$spacing-09 - var(--bottom-nav-height));
+    }
+  }
+}
+
+// ─── Top-nav mode ────────────────────────────────────────────────────────────
+// When menuPosition === 'top', no side-nav offset is required.
+
+.patientChartWrapperTopNav {
+  @extend %chartWrapperBase;
+
+  flex-direction: column;
+  width: 100%;
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  transition: none !important;
+}
+
+// ─── RTL support ─────────────────────────────────────────────────────────────
+
+html[dir='rtl'] {
+  :global(.cds--date-picker-input__wrapper) {
+    svg {
+      left: layout.$spacing-05;
+      right: unset;
+    }
+  }
+
+  :global(.cds--side-nav) {
+    right: 0;
+
+    :global(.active-left-nav-link) {
+      border-right: layout.$spacing-02 solid var(--brand-01);
+      border-left: unset;
+    }
+  }
+
+  :global(body.omrs-breakpoint-gt-tablet) .patientChartWrapper {
+    margin-left: unset;
+    margin-right: 3rem;
+    transition: margin-right 0.3s ease-in-out;
+  }
+
+  :global(body.omrs-breakpoint-gt-tablet.omrs-left-nav-expanded) .patientChartWrapper {
+    margin-right: 16rem;
+  }
+}

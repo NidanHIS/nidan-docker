@@ -1,0 +1,647 @@
+// Consultation layout – NidanEHR redesign (ux-review/preview.html, screen ②).
+// Brand teal; red = critical/allergy, amber = missing/abnormal, green = done.
+$font: 'Inter', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$brand-700: #0b5f7a;
+$brand-600: #0e7490;
+$brand-100: #d6eef4;
+$brand-50: #eef7fa;
+$bg: #f4f6f9;
+$surface: #ffffff;
+$surface-2: #f8fafc;
+$line: #e3e8ef;
+$line-2: #cbd5e1;
+$ink: #0f172a;
+$ink-2: #334155;
+$muted: #64748b;
+$crit: #dc2626;
+$crit-bg: #fef2f2;
+$crit-line: #fecaca;
+$warn: #b45309;
+$warn-bg: #fffbeb;
+$warn-line: #fde68a;
+$info: #1d4ed8;
+$info-bg: #eff6ff;
+$info-line: #bfdbfe;
+$r: 10px;
+$sh-1: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04);
+
+// ---------- Strip under the banner ----------
+.consultBar {
+  font-family: $font;
+  background: $surface;
+  -webkit-font-smoothing: antialiased;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 16px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border-radius: 999px;
+  padding: 2px 9px;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.5;
+  border: 1px solid $line;
+  background: $surface-2;
+  color: $ink-2;
+  white-space: nowrap;
+
+  &.crit {
+    background: $crit-bg;
+    color: $crit;
+    border-color: $crit-line;
+    font-weight: 600;
+  }
+
+  &.warn {
+    background: $warn-bg;
+    color: $warn;
+    border-color: $warn-line;
+  }
+
+  &.info {
+    background: $info-bg;
+    color: $info;
+    border-color: $info-line;
+  }
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: currentColor;
+  display: inline-block;
+}
+
+.dock {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  align-items: center;
+  padding: 8px 16px;
+  border-top: 1px solid $line;
+  background: $surface;
+}
+
+// ---------- Buttons ----------
+.btn {
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 7px 14px;
+  font: 600 13.5px/1.3 $font;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  cursor: pointer;
+  text-decoration: none;
+
+  &:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+}
+
+.btnP {
+  background: $brand-600;
+  color: #fff;
+
+  &:hover {
+    background: $brand-700;
+    color: #fff;
+  }
+}
+
+.btnS {
+  background: $surface;
+  color: $ink-2;
+  border-color: $line-2;
+
+  &:hover {
+    background: $surface-2;
+    color: $ink;
+  }
+}
+
+.btnDock {
+  background: $surface;
+  color: $brand-700;
+  border-color: $line;
+
+  &:hover {
+    background: $brand-50;
+    border-color: $brand-100;
+  }
+}
+
+.btnLg {
+  padding: 10px 18px;
+  font-size: 14.5px;
+}
+
+// ---------- Bottom bar ----------
+.footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 6;
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 16px;
+  font-family: $font;
+  background: $surface;
+  border-top: 1px solid $line;
+  box-shadow: 0 -4px 12px -6px rgba(15, 23, 42, 0.18);
+}
+
+.sum {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  color: $ink-2;
+  font-size: 13px;
+}
+
+.footActs {
+  display: flex;
+  margin-left: auto;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+// ---------- Pinned header + compact chart ----------
+// The banner, info slot (payment, sticky note, vitals) and the strip above stay
+// pinned while the chart scrolls.
+.pinned {
+  position: sticky;
+  top: 3rem; // below the fixed app bar
+  z-index: 6;
+  background: $surface;
+  box-shadow: 0 4px 10px -6px rgba(15, 23, 42, 0.2);
+  // Banner on top; then alert chips with payment status + sticky note on the
+  // same line; then the action dock. Vitals sit below, outside the pinned block.
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+
+  > :global([data-extension-slot-name='patient-header-slot']) {
+    grid-column: 1 / -1;
+    border-bottom: 1px solid $line;
+  }
+
+  > :global([data-extension-slot-name='patient-info-slot']) {
+    display: contents !important;
+
+    > * {
+      grid-column: 1 / -1;
+    }
+
+    > :global([data-extension-id='patient-payment-status-button']) {
+      grid-row: 2;
+      grid-column: 2;
+    }
+
+    > :global([data-extension-id='sticky-notes-button']) {
+      grid-row: 2;
+      grid-column: 3;
+      padding-right: 8px;
+    }
+
+  }
+
+  > .chips {
+    grid-row: 2;
+    grid-column: 1;
+  }
+
+  > .dock {
+    grid-column: 1 / -1;
+  }
+}
+
+// Vitals: a card like the summary cards below it — title row, then one row of tiles.
+.vitalsSlot {
+  margin: 1.25rem 2.3125rem 0;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $r;
+  box-shadow: $sh-1;
+  overflow: hidden;
+
+  &:empty {
+    display: none;
+  }
+
+  :global {
+    [class*='vitals-header__container'] {
+      padding: 0.75rem 1rem 1rem !important;
+      background: transparent !important;
+      border: 0 !important;
+    }
+
+    [class*='vitals-header__vitalsHeader'] {
+      min-height: 0;
+      margin-bottom: 0.75rem !important;
+      align-items: center;
+    }
+
+    [class*='vitals-header__headerItems'] {
+      align-items: baseline;
+      gap: 0.75rem;
+    }
+
+    [class*='vitals-header__heading'] {
+      font-family: $font;
+      font-size: 0.9375rem !important;
+      font-weight: 600 !important;
+      color: $ink;
+    }
+
+    [class*='vitals-header__bodyText'] {
+      font-size: 0.75rem;
+      color: $muted;
+    }
+
+    [class*='vitals-header__link'],
+    [class*='vitals-header__recordVitalsButton'] {
+      font-size: 0.8125rem;
+      font-weight: 600;
+      color: $brand-600 !important;
+    }
+
+    [class*='vitals-header__recordVitalsButton'] {
+      min-height: 0;
+      padding: 0.25rem 0.5rem !important;
+      border: 0 !important;
+
+      svg {
+        fill: currentColor;
+      }
+    }
+
+    // Tiles: equal width, light grey, rounded. Zero-specificity background so the vitals
+    // app's tint for out-of-range values still wins.
+    :where([class*='vitals-header__row'] section) {
+      background-color: $surface-2;
+    }
+
+    [class*='vitals-header__row'] > div {
+      display: grid !important;
+      grid-template-columns: repeat(auto-fit, minmax(7.5rem, 1fr));
+      gap: 0.5rem;
+    }
+
+    [class*='vitals-header__row'] section {
+      width: auto !important;
+      max-width: none !important;
+      align-self: stretch;
+      margin: 0 !important;
+      padding: 0.5rem 0.75rem !important;
+      min-height: 0 !important;
+      border: 1px solid transparent !important;
+      border-radius: 8px;
+
+      > div:first-child span:first-child {
+        font-size: 0.6875rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: $muted;
+      }
+
+      > div:last-child {
+        margin-top: 0.125rem;
+
+        > span:first-child {
+          font-family: $font;
+          font-size: 1.125rem;
+          font-weight: 600;
+          color: $ink;
+        }
+
+        > span:last-child {
+          font-size: 0.75rem;
+          color: $muted;
+          margin-left: 0.25rem;
+        }
+      }
+    }
+  }
+}
+
+.consultChart {
+  font-family: $font;
+  background: $bg;
+  min-height: calc(100vh - 3rem);
+
+  :global {
+    [class*='patient-banner__patientBanner'] {
+      padding-top: 0.5rem;
+      padding-bottom: 0.5rem;
+      align-items: center;
+    }
+
+    // Actions + Show more side by side
+    [class*='patient-banner__buttonCol'] {
+      flex-direction: row !important;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    [data-extension-id='patient-payment-status-button'] .cds--btn,
+    [data-extension-id='sticky-notes-button'] .cds--btn {
+      min-block-size: 2rem;
+      padding-block: 0.25rem;
+    }
+
+    [class*='patient-banner__patientName'] {
+      font-family: $font;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+
+    // Vitals: one row
+    [class*='vitals-header__row'] {
+      display: flex !important;
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      gap: 0;
+
+      > * {
+        flex: 1 1 0;
+        min-width: 7rem;
+      }
+    }
+
+    [class*='vitals-header__container'] {
+      padding-top: 0.25rem;
+      padding-bottom: 0.375rem;
+    }
+
+    [class*='vitals-header__vitalsHeader'] {
+      min-height: auto;
+      margin-bottom: 0.25rem;
+    }
+
+    // Summary cards: rounded with a light shadow
+    [class*='dashboard-view__extensionWrapper'] > .cds--layer-two > *,
+    [class*='dashboard-view__extensionWrapper'] [class*='__widgetCard'] {
+      border-radius: $r;
+      border: 1px solid $line;
+      box-shadow: $sh-1;
+      overflow: hidden;
+    }
+
+    // Empty cards take one line instead of a big illustration
+    [class*='__empty-state__tile'] {
+      min-height: 0 !important;
+      padding: 0.5rem 1rem !important;
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: center;
+      column-gap: 1rem;
+      text-align: left;
+
+      svg {
+        display: none;
+      }
+
+      h4 {
+        flex-basis: 100%;
+        margin-bottom: 0.25rem;
+      }
+
+      p:last-child {
+        margin: 0;
+      }
+    }
+
+    [class*='__empty-state__content'] {
+      font-size: 0.8125rem;
+      font-weight: 400 !important;
+      color: $muted;
+      margin: 0 !important;
+    }
+  }
+}
+
+// position:sticky needs every scrolling ancestor to be the page; the app shell
+// wraps the chart in an overflow:auto container.
+:global(div:has(> div > [class*='root__patientChartWrapper'])),
+:global(div:has(> [class*='root__patientChartWrapper'])) {
+  overflow: visible !important;
+}
+
+// When a form is open beside the chart the column gets narrow: stop pinning the
+// header (it would fill the screen) and stack chips / payment / sticky note.
+.consultChart {
+  container-type: inline-size;
+}
+
+@container (max-width: 960px) {
+  .pinned {
+    position: static;
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    > .chips {
+      grid-column: 1 / -1;
+    }
+
+    > :global([data-extension-slot-name='patient-info-slot']) {
+      > :global([data-extension-id='patient-payment-status-button']) {
+        grid-row: 3;
+        grid-column: 1;
+        justify-self: end;
+      }
+
+      > :global([data-extension-id='sticky-notes-button']) {
+        grid-row: 3;
+        grid-column: 2;
+      }
+    }
+  }
+}
+
+// ── Patient summary: clean, minimal cards ───────────────────────────────────────
+// Every widget gets the same white card (as the Allergies / Problems / Medicines card),
+// one heading style, light tables and compact empty states. Two short cards on top,
+// then the tables (orders, visits, encounters) full width, so nothing is squeezed.
+.consultChart :global([data-extension-slot-name='patient-chart-summary-dashboard-slot']) {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  gap: 1rem !important;
+  align-items: start;
+  padding: 1rem 1rem 1.5rem;
+
+  > :global(*) {
+    margin: 0 !important;
+    min-width: 0;
+  }
+
+  > :global(*:nth-child(n + 3)) {
+    grid-column: 1 / -1;
+  }
+
+  :global {
+    // Card shell (the at-a-glance card already draws its own)
+    [class*='dashboard-view__extensionWrapper']:not(:has([class*='items__items'])) {
+      background: #fff;
+      border: 1px solid #e3e8ef;
+      border-radius: 10px;
+      overflow: hidden;
+    }
+
+    .cds--layer-two,
+    .cds--tile,
+    .cds--data-table-container,
+    [class*='desktopHeader'],
+    [class*='desktopHeading'],
+    [class*='card-header'] {
+      background: transparent !important;
+      border: 0 !important;
+      box-shadow: none !important;
+    }
+
+    // Headings: one size, no teal underline bar
+    [class*='desktopHeader'],
+    [class*='desktopHeading'] {
+      padding: 0.875rem 1rem 0.5rem !important;
+      min-height: 0 !important;
+    }
+
+    [class*='desktopHeader'] h4,
+    [class*='desktopHeading'] h4,
+    [class*='card-header'] h4 {
+      font-family: $font;
+      font-size: 0.9375rem !important;
+      font-weight: 600 !important;
+      color: #0f172a;
+      letter-spacing: -0.005em;
+
+      &::after {
+        display: none !important;
+      }
+    }
+
+    // Empty states: one quiet line, no illustration
+    [class*='empty-state__tile'] {
+      display: flex !important;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: 0.25rem 0.75rem;
+      padding: 0 1rem 0.875rem !important;
+      min-height: 0 !important;
+      text-align: left !important;
+
+      > [class*='desktopHeading'] {
+        flex: 1 0 100%;
+        padding: 0.875rem 0 0.25rem !important;
+      }
+
+      > svg {
+        display: none;
+      }
+
+      p {
+        margin: 0 !important;
+        color: #64748b;
+        font-size: 0.8125rem;
+      }
+
+      .cds--link,
+      .cds--btn--ghost {
+        font-size: 0.8125rem;
+        font-weight: 600;
+        color: $brand-600;
+        min-height: 0;
+        padding: 0;
+      }
+    }
+
+    // Tables: light header, hairline rows
+    .cds--data-table {
+      font-family: $font;
+      background: transparent;
+
+      thead th,
+      thead th .cds--table-header-label,
+      thead th button {
+        background: #f8fafc !important;
+        color: #64748b !important;
+        font-size: 0.75rem !important;
+        font-weight: 600 !important;
+      }
+
+      tbody td {
+        background: #fff !important;
+        border-top: 0 !important;
+        border-bottom: 1px solid #eef2f6 !important;
+        color: #1e293b;
+      }
+
+      tbody tr:hover td {
+        background: #f8fafc !important;
+      }
+    }
+
+    .cds--table-toolbar,
+    .cds--pagination {
+      background: #fff !important;
+      border-top: 1px solid #eef2f6;
+      min-height: 2.5rem;
+    }
+
+    // Filter row above orders: inline, white fields
+    [class*='order-details-table__filterContain'] {
+      padding: 0.75rem 1rem 0;
+      gap: 1rem;
+      background: transparent;
+    }
+
+    .cds--list-box,
+    .cds--search-input,
+    .cds--text-input {
+      background: #fff !important;
+      border: 1px solid #e3e8ef !important;
+      border-radius: 6px;
+    }
+
+    // Date range: one field (outer group), no box around each day / month / year.
+    .cds--date-picker-container > [class*='=='] {
+      background: #fff !important;
+      border: 1px solid #e3e8ef !important;
+      border-radius: 6px;
+      box-shadow: none !important;
+
+      * {
+        background: transparent !important;
+        border: 0 !important;
+        box-shadow: none !important;
+        outline-offset: 0;
+      }
+
+      button {
+        border-left: 1px solid #e3e8ef !important;
+      }
+    }
+
+    .cds--label {
+      color: #64748b;
+      font-size: 0.75rem;
+    }
+  }
+}
+

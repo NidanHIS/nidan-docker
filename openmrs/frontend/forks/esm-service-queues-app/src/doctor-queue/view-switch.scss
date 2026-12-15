@@ -1,0 +1,32 @@
+.switch {
+  display: inline-flex;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+  flex-shrink: 0;
+
+  button {
+    font: 600 13px/1.2 'Inter', 'IBM Plex Sans', system-ui, sans-serif;
+    padding: 8px 14px;
+    border: 0;
+    border-right: 1px solid #cbd5e1;
+    background: #fff;
+    color: #334155;
+    cursor: pointer;
+
+    &:last-child {
+      border-right: 0;
+    }
+
+    &:hover {
+      background: #f8fafc;
+    }
+
+    &.on {
+      background: #0e7490;
+      color: #fff;
+      cursor: default;
+    }
+  }
+}

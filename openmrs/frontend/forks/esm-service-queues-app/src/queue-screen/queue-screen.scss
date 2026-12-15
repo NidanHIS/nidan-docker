@@ -1,0 +1,100 @@
+@use '@carbon/layout';
+@use '@carbon/type';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+.errorState {
+  margin: layout.$spacing-05;
+}
+
+.emptyState {
+  border: 1px solid $ui-03;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  margin: layout.$spacing-05;
+  padding: layout.$spacing-09;
+  text-align: center;
+}
+
+.emptyStateContent {
+  @include type.type-style('heading-compact-01');
+  color: var(--cds-text-secondary);
+  margin-top: layout.$spacing-05;
+}
+
+.gridFlow {
+  display: grid;
+  gap: layout.$spacing-06;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  padding: layout.$spacing-07;
+}
+
+.card {
+  border: 1px solid #343332;
+  border-radius: 0.9rem;
+  min-height: 20rem;
+  min-width: 0;
+  padding: 1.3rem;
+  text-align: center;
+}
+
+@media (max-width: 82rem) {
+  .gridFlow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 42rem) {
+  .gridFlow {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.activeCard {
+  border: 2px solid var(--cds-support-success, #198038);
+}
+
+.queuePosition,
+.patientLabel {
+  @include type.type-style('label-01');
+  color: var(--cds-text-secondary);
+}
+
+.queuePosition {
+  margin-bottom: layout.$spacing-04;
+  text-transform: uppercase;
+}
+
+.patientLabel {
+  margin-top: layout.$spacing-05;
+}
+
+.patientName {
+  @include type.type-style('heading-compact-02');
+  margin-bottom: layout.$spacing-05;
+  overflow-wrap: anywhere;
+}
+
+.header {
+  color: black;
+  font-size: layout.$spacing-07;
+  font-weight: bold;
+}
+
+.headerBlinking {
+  animation: blinker 1s linear infinite;
+  color: red;
+  font-size: layout.$spacing-07;
+  font-weight: bold;
+}
+
+@keyframes blinker {
+  50% {
+    opacity: 0;
+  }
+}
+
+.subheader {
+  font-size: medium;
+}

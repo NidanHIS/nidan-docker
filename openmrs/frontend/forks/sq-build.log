@@ -1,0 +1,6 @@
+WARNING in ⚠ asset size limit: The following asset(s) exceed the recommended size limit (244.141 KiB). This can impact web performance.
+  │ Assets:
+  │   1488.efd552a2.js (1.778 MiB)
+  │   7702.7a1a243b.js (333.080 KiB)
+
+Rspack compiled with 1 warning in 1.21 s

@@ -1,0 +1,72 @@
+@use '@carbon/layout';
+@use '@carbon/colors';
+@use '@carbon/type';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+.topNavTabBar {
+  width: 100%;
+  background-color: colors.$white-0;
+  border-bottom: 1px solid colors.$gray-20;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.tabList {
+  width: 100%;
+
+  // Remove Carbon's default bottom border — we apply our own on .topNavTabBar
+  :global(.cds--tabs__nav) {
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  :global(.cds--tabs__nav-link) {
+    @include type.type-style('body-compact-01');
+    color: colors.$gray-60;
+    border-bottom: 3px solid transparent;
+    padding: layout.$spacing-04 layout.$spacing-05;
+    white-space: nowrap;
+
+    &:hover {
+      color: colors.$gray-100;
+      background-color: colors.$gray-10;
+      border-bottom-color: colors.$gray-40;
+    }
+  }
+
+  :global(.cds--tabs__nav-item--selected .cds--tabs__nav-link),
+  :global(.cds--tabs__nav-item--selected > .cds--tabs__nav-link) {
+    color: var(--brand-01, #{colors.$blue-60});
+    border-bottom-color: var(--brand-01, #{colors.$blue-60});
+    font-weight: 600;
+  }
+
+  :global(.cds--tabs__nav-link:focus) {
+    outline: 2px solid var(--brand-01, #{colors.$blue-60});
+    outline-offset: -2px;
+  }
+}
+
+.tab {
+  // Allow icon + label to sit side by side
+  :global(.cds--tabs__nav-link) {
+    padding-inline: layout.$spacing-04;
+  }
+}
+
+// Flex wrapper that holds icon + label text inside each tab
+.tabContent {
+  display: inline-flex;
+  align-items: center;
+  gap: layout.$spacing-02;
+}
+
+.tabIcon {
+  flex-shrink: 0;
+  // Inherit the tab link colour so icon colour changes with active/hover state
+  color: inherit;
+}

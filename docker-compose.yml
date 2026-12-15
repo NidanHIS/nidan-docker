@@ -73,6 +73,9 @@ services:
     # image: openmrs-backend:local
     # user: root
     container_name: nidan-openmrs-backend
+    # When the Docker VM runs short of memory, have the kernel pick another process
+    # before OpenMRS: losing it logs every clinician out and stalls search and forms.
+    oom_score_adj: -500
     environment:
       # Database (MySQL) - OMRS_DB_HOSTNAME/OMRS_DB_PORT used by wait-for-it.sh; OMRS_DB_URL for connection
       OMRS_DB: mysql
@@ -125,7 +128,7 @@ services:
     #     NIDAN_CALENDAR_BUNDLE: "1.0.0-v9"   # bump after repacking the tgz
     # Vanilla upstream SPA (no BS calendar): dockerfile: Dockerfile.vanilla
     profiles: ["openmrs","nidanehr-standard"]
-    image: trigonaltechnology/openmrs-frontend:latest
+    image: meissudeep/nidan-openmrs-frontend:latest
     container_name: nidan-openmrs-frontend
     environment:
       - SPA_PATH=/openmrs/spa
@@ -153,7 +156,10 @@ services:
     container_name: nidan-openmrs-db
     # Binlog kept 7 days so a CIS/Debezium outage up to that long resumes from its bookmark instead of re-snapshotting.
     # Debezium/CIS: row-based binlog events for wide rows must fit max_allowed_packet (error 1236 if too small).
-    command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --log-bin=mysql-bin --binlog_format=ROW --server-id=1 --binlog_row_image=FULL --binlog_expire_logs_seconds=604800 --max-allowed-packet=512M
+    command: mysqld --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci --log-bin=mysql-bin --binlog_format=ROW --server-id=1 --binlog_row_image=FULL --binlog_expire_logs_seconds=604800 --max-allowed-packet=512M --innodb-buffer-pool-size=${OPENMRS_DB_INNODB_BUFFER_POOL:-1G}
+    # innodb-buffer-pool-size: the MariaDB default (128 MB) keeps almost nothing in memory.
+    # 1G suits a 12 GB Docker host; a 2,000-3,000 patients/day server should set
+    # OPENMRS_DB_INNODB_BUFFER_POOL=3G or 4G in .env.
     healthcheck:
       test: [ "CMD", "healthcheck.sh", "--connect", "--innodb_initialized" ]
       interval: 5s
@@ -240,6 +246,8 @@ services:
       - ${ODOO_PRIVATE_ADDONS_HOST_PATH:-../nidan_odoo_extra_addons}:/mnt/private-addons
       # odoo.conf from git (read-only). Entrypoint copies to container; runtime changes stay in container.
       - ./odoo/odoo.conf:/mnt/odoo.conf.template:ro
+      # Local custom addons (e.g. nidan_duplicate_patient_notification)
+      - ./odoo/custom-addons:/mnt/custom-addons:ro
     networks:
       - nidan-network
     depends_on:
@@ -250,7 +258,10 @@ services:
       interval: 30s
       timeout: 10s
       retries: 5
-      start_period: 60s
+      # "-u all" upgrades every module on each start; on a cold stack start with
+      # everything booting at once this can take several minutes, during which
+      # /web/health blocks. Give it room so dependants (ois) don't give up early.
+      start_period: 300s
 
   odoo-db:
     profiles: ["odoo","nidanehr-standard"]
@@ -403,6 +414,7 @@ services:
       # Each -D flag maps 1:1 to a property key in common.properties.
       # Groups: database | middleware sync | nidan test order | nidan paywall | nidan cis retry
       - CATALINA_OPTS=
+          ${OPENELIS_JAVA_MEMORY_OPTS:--Xmx768m -XX:MaxMetaspaceSize=320m}
           -Ddatasource.url=jdbc:postgresql://openelis-db:5432/clinlims
           -Ddatasource.username=clinlims
           -Ddatasource.password=${OPENELIS_DB_PASSWORD:-changeme}
@@ -553,6 +565,8 @@ services:
     # volumes:
     #   - ./openelis-truststore.p12:/etc/ssl/certs/openelis-truststore.p12:ro
     environment:
+      # JVM heap cap (see nidan-ois): Debezium + Kafka clients fit comfortably in 512 MB.
+      - JAVA_TOOL_OPTIONS=${CIS_JAVA_OPTS:--Xmx512m -XX:MaxMetaspaceSize=192m -XX:+ExitOnOutOfMemoryError}
       # Database
       - INTEGRATION_DB_URL=jdbc:postgresql://${INTEGRATION_DB_HOST:-nidan-integration-db}:${INTEGRATION_DB_PORT:-5432}/${INTEGRATION_DB_NAME:-nidan_integration}
       - INTEGRATION_DB_USER=${INTEGRATION_DB_USER:-nidan}
@@ -697,6 +711,9 @@ services:
     ports:
       - "${OIS_PORT:-8082}:${OIS_PORT:-8082}"
     environment:
+      # JVM heap cap. Without it Java takes up to 1/4 of the Docker VM (~2 GB) and the
+      # VM runs out of memory, which kills OpenMRS (the largest process) mid-consultation.
+      - JAVA_TOOL_OPTIONS=${OIS_JAVA_OPTS:--Xmx384m -XX:MaxMetaspaceSize=160m -XX:+ExitOnOutOfMemoryError}
       # Database
       - INTEGRATION_DB_URL=jdbc:postgresql://${INTEGRATION_DB_HOST:-nidan-integration-db}:${INTEGRATION_DB_PORT:-5432}/${INTEGRATION_DB_NAME:-nidan_integration}
       - INTEGRATION_DB_USER=${INTEGRATION_DB_USER:-nidan}

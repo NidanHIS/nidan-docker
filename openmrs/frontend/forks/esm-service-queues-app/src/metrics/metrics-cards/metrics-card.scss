@@ -1,0 +1,96 @@
+@use '@carbon/layout';
+@use '@carbon/type';
+@use '@carbon/colors';
+@use '@openmrs/esm-styleguide/src/vars' as *;
+
+// Each stat block in the horizontal strip
+.statItem {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: layout.$spacing-04;
+  padding: 0 layout.$spacing-06;
+  height: 3rem;
+  border-right: 1px solid $ui-03;
+  white-space: nowrap;
+  cursor: default;
+  flex-shrink: 0;
+
+  &:last-child {
+    border-right: none;
+  }
+
+  &:hover {
+    background: colors.$gray-10-hover;
+  }
+}
+
+// Carbon icon wrapper
+.iconWrapper {
+  display: flex;
+  align-items: center;
+  color: $text-02;
+  opacity: 0.7;
+  flex-shrink: 0;
+}
+
+// Right side: value on top, label below
+.statContent {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1px;
+}
+
+.valueRow {
+  display: flex;
+  align-items: baseline;
+  gap: layout.$spacing-02;
+}
+
+.mainValue {
+  @include type.type-style('heading-03');
+  font-weight: 700;
+  color: $ui-05;
+  line-height: 1.1;
+}
+
+.subValue {
+  @include type.type-style('label-01');
+  font-weight: 600;
+  color: $text-02;
+}
+
+.red {
+  color: colors.$red-50 !important;
+}
+
+.labelRow {
+  display: flex;
+  align-items: center;
+  gap: layout.$spacing-02;
+}
+
+.mainLabel {
+  @include type.type-style('label-01');
+  color: $text-02;
+  line-height: 1;
+}
+
+.subLabel {
+  @include type.type-style('label-01');
+  color: $text-02;
+  opacity: 0.7;
+}
+
+// RTL
+html[dir='rtl'] {
+  .statItem {
+    border-right: none;
+    border-left: 1px solid $ui-03;
+
+    &:last-child {
+      border-left: none;
+    }
+  }
+}
