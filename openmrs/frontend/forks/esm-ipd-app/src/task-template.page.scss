@@ -1,0 +1,299 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/theme' as *;
+@use '@carbon/react/scss/type' as *;
+
+.pageContainer {
+  padding: $spacing-05;
+  background-color: $layer-01;
+  min-height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: $spacing-05;
+
+  h3 {
+    font-weight: 600;
+    color: $text-primary;
+  }
+}
+
+.headerActions {
+  display: flex;
+  gap: $spacing-05;
+  align-items: center;
+}
+
+.viewSwitcher {
+  width: auto;
+  min-width: 120px;
+}
+
+.filterBar {
+  display: flex;
+  flex-direction: row;
+  gap: $spacing-04;
+  margin-bottom: $spacing-07;
+  border-bottom: 1px solid $border-subtle;
+  padding-bottom: $spacing-06;
+
+  // :global(.cds--select) {
+  //   width: 220px;
+  // }
+
+  :global(.cds--select-input) {
+    background-color: $field-01;
+    border-bottom: 1px solid $border-strong-01;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(360px, 1fr));
+  gap: $spacing-06;
+}
+
+.templateTile {
+  padding: 0 !important;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid $border-subtle;
+  background-color: $layer-01;
+  transition: box-shadow 0.2s ease-in-out;
+
+  &:hover {
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.08);
+  }
+}
+
+.cardContent {
+  padding: $spacing-05;
+  flex-grow: 1;
+}
+
+.cardHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: $spacing-04;
+
+  h3 {
+    @include type-style('heading-03');
+    font-weight: 600;
+    margin: 0;
+    color: $text-primary;
+    line-height: 1.2;
+  }
+}
+
+.cardDescription {
+  @include type-style('body-short-01');
+  color: $text-secondary;
+  min-height: 2.5rem;
+}
+
+.cardDetails {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-04;
+  padding-top: $spacing-05;
+  border-top: 1px solid $border-subtle;
+}
+
+.detailRow {
+  display: flex;
+  align-items: center;
+  gap: $spacing-04;
+  @include type-style('body-short-01');
+  color: $text-secondary;
+
+  svg {
+    fill: $icon-secondary;
+  }
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: $spacing-04 $spacing-05;
+  background-color: $layer-accent-01;
+  border-top: 1px solid $border-subtle;
+}
+
+.footerActions {
+  display: flex;
+  align-items: center;
+
+  // Divider between buttons if needed, but the image shows them as separate ghost buttons
+  button {
+    color: $text-secondary;
+    border-left: 1px solid $border-subtle;
+    padding: 0 $spacing-04;
+    height: auto;
+    min-height: 1.5rem;
+
+    &:first-child {
+      border-left: none;
+    }
+
+    &:hover {
+      color: $text-primary;
+    }
+  }
+}
+
+.activeToggle {
+  :global(.cds--toggle-input__label) {
+    font-weight: 600;
+    color: $text-primary;
+  }
+}
+
+/* Priority Tags Overrides */
+.priorityTag {
+  border-radius: 4px;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.7rem;
+  letter-spacing: 0.5px;
+  padding: 2px 8px;
+}
+
+.tagRoutine {
+  background-color: #e0e0e0 !important;
+  color: #333 !important;
+}
+
+.tagUrgent {
+  background-color: #f08a47 !important;
+  color: #fff !important;
+}
+
+.tagStat {
+  background-color: #d13030 !important;
+  color: #fff !important;
+}
+
+.requiredIndicator {
+  color: var(--cds-support-error, #da1e28);
+  margin-left: 0.25rem;
+}
+
+.deleteButton {
+  &:hover {
+    color: var(--cds-support-error, #da1e28) !important;
+    svg {
+      fill: var(--cds-support-error, #da1e28) !important;
+    }
+  }
+}
+
+.listView {
+  background-color: $layer-01;
+  border: 1px solid $border-subtle;
+  border-radius: 8px;
+  overflow: hidden;
+
+  :global(.cds--data-table) {
+    background-color: transparent;
+  }
+
+  :global(.cds--data-table thead) {
+    background-color: $layer-accent-01;
+  }
+
+  :global(.cds--data-table td) {
+    vertical-align: middle;
+    background-color: inherit !important; // Force inheritance of row background
+    border-top: none;
+    border-bottom: 1px solid $border-subtle;
+  }
+
+  :global(.cds--data-table tbody tr:last-child td) {
+    border-bottom: none;
+  }
+
+  :global(.cds--data-table tr.cds--expandable-row--expanded td) {
+    border-bottom: none;
+  }
+}
+
+.expandedRow {
+  background-color: $layer-01 !important;
+  
+  :global(.cds--child-row-inner-container) {
+    padding: 0;
+  }
+}
+
+.expandedContent {
+  padding: $spacing-05 $spacing-09; // Indent slightly to align with text
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-05;
+  background-color: $field-01;
+}
+
+.expandedSection {
+  h5 {
+    @include type-style('heading-01');
+    font-weight: 600;
+    margin-bottom: $spacing-03;
+    color: $text-primary;
+  }
+
+  p {
+    @include type-style('body-short-01');
+    color: $text-secondary;
+    max-width: 800px;
+  }
+}
+
+.expandedDetails {
+  display: flex;
+  gap: $spacing-08;
+}
+
+.expandedDetailItem {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-02;
+
+  strong {
+    @include type-style('label-01');
+    color: $text-secondary;
+  }
+
+  span {
+    @include type-style('body-short-01');
+    color: $text-primary;
+  }
+}
+
+.tableActions {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: $spacing-02;
+  white-space: nowrap;
+
+  button {
+    height: 32px;
+    width: 32px;
+    background-color: transparent !important;
+    
+    &:hover {
+      background-color: $layer-accent-01 !important;
+    }
+  }
+}
+
+:global(.cds--data-table td > .cds--toggle) {
+  margin: 0;
+}

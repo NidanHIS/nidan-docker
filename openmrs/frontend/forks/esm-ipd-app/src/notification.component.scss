@@ -1,0 +1,211 @@
+.notificationContainer {
+  padding: 1rem;
+  background-color: #f4f4f4;
+  border-bottom: 1px solid #e0e0e0;
+
+  :global(.cds--accordion__item) {
+    border: 1px solid #d1d1d1;
+    margin-bottom: 0.75rem;
+    background-color: white;
+    border-radius: 4px;
+    overflow: hidden;
+    transition: all 0.2s ease;
+
+    &:hover {
+      border-color: #0f62fe;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    }
+  }
+
+  :global(.cds--accordion__heading) {
+    padding: 0.5rem 1rem;
+  }
+
+  :global(.cds--accordion__title) {
+    width: 100%;
+    margin-right: 2rem;
+  }
+}
+
+.title {
+  font-weight: 600;
+  margin-bottom: 1.5rem;
+  color: #161616;
+  font-size: 1.25rem;
+}
+
+.titleContent {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  width: 100%;
+}
+
+.patientLink {
+  color: #0f62fe;
+  font-weight: 600;
+  padding: 2px 4px;
+  border-radius: 2px;
+  cursor: pointer;
+
+  &:hover {
+    background-color: #e0eaff;
+    text-decoration: underline;
+  }
+}
+
+.patientName {
+  font-weight: 500;
+  flex-grow: 1;
+}
+
+.patientMeta {
+  font-size: 0.8rem;
+  color: #525252;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pendingCount {
+  font-weight: 600;
+  color: #da1e28;
+}
+
+.patientMedicationsList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  background-color: #f4f4f4;
+}
+
+.medicationBlock {
+  border-bottom: 2px solid #e0e0e0;
+  &:last-child {
+    border-bottom: none;
+  }
+}
+
+.notificationItemContent {
+  padding: 1.5rem;
+  background-color: #ffffff;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.detailsRow {
+  display: flex;
+  gap: 3rem;
+  align-items: baseline;
+  background-color: #f9f9f9;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.dateInfo {
+  font-size: 0.875rem;
+  color: #525252;
+
+  &::before {
+    content: "Date: ";
+    font-weight: 600;
+    color: #161616;
+  }
+}
+
+.drugName {
+  font-weight: 600;
+  color: #161616;
+
+  &::before {
+    content: "Medication: ";
+    font-weight: 500;
+    color: #525252;
+  }
+}
+
+.noteField {
+  margin-top: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 0.5rem;
+}
+
+.emptyState {
+  padding: 2rem;
+  text-align: center;
+  color: #525252;
+}
+
+.loading {
+  padding: 2rem;
+}
+
+.slotStyles {
+  background-color: transparent;
+}
+
+// .navActionButton {
+//   background: none;
+//   border: none;
+//   padding: 8px;
+//   cursor: pointer;
+//   display: flex;
+//   align-items: center;
+//   justify-content: center;
+//   position: relative;
+//   border-radius: 4px;
+//   transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+//   color: #525252;
+
+//   &:hover {
+//     background-color: rgba(0, 0, 0, 0.05);
+//     color: #0f62fe;
+//   }
+
+//   &:active {
+//     background-color: rgba(0, 0, 0, 0.1);
+//   }
+
+//   &.hasNotifications {
+//     color: #0f62fe;
+//   }
+// }
+
+.notificationBadge {
+  position: absolute;
+  top: 0;
+  right: -1px;
+  background-color: #da1e28;
+  color: white;
+  border-radius: 50%;
+  min-width: 12px;
+  height: 12px;
+  font-size: 9px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 1.5px white;
+  padding: 0 3px;
+  pointer-events: none;
+  animation: badgeIn 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  z-index: 1;
+}
+
+@keyframes badgeIn {
+  from {
+    transform: scale(0);
+    opacity: 0;
+  }
+
+  to {
+    transform: scale(1);
+    opacity: 1;
+  }
+}

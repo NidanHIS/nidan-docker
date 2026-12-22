@@ -1,0 +1,296 @@
+// Gives everything opened from the IPD page the page's own look: Carbon panels, the forms other
+// apps open in pop-ups, and the More menu. The class sits on <body> only while this page is open,
+// so no other page changes.
+@use './tokens' as *;
+
+@mixin control {
+  background: $surface;
+  border: 1px solid $line-2;
+  border-radius: 8px;
+  color: $ink;
+  font-family: $font;
+}
+
+.skin {
+  /* ── Pop-up frame ─────────────────────────────────────────────────────── */
+  :global(#omrs-workspaces-container) {
+    font-family: $font;
+    color: $ink;
+
+    :global(header.cds--header) {
+      background: $surface;
+      border-block-end: 1px solid $line;
+
+      :global(.cds--header__name) {
+        font: 600 18px/1.3 $font;
+        color: $ink;
+        padding-inline-start: 1rem;
+
+        * {
+          font: inherit;
+          color: inherit;
+        }
+      }
+
+      button {
+        background: $surface;
+        border: 0;
+        color: $muted;
+
+        &:hover {
+          background: $surface-2;
+          color: $ink;
+        }
+      }
+    }
+
+    // Footer: Cancel and Save as buttons on the right, not two full-width blocks
+    :global(.cds--btn-set) {
+      display: flex;
+      flex-direction: row;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 8px;
+      inline-size: 100%;
+      max-inline-size: none;
+      padding: 12px 16px;
+      background: $surface;
+      border-block-start: 1px solid $line;
+
+      :global(.cds--btn) {
+        flex: 0 0 auto !important;
+        inline-size: auto !important;
+        max-inline-size: none !important;
+        min-inline-size: 7rem;
+        justify-content: center;
+        block-size: auto;
+        min-block-size: 40px;
+        margin: 0;
+        padding: 0 16px !important;
+        align-items: center;
+      }
+    }
+  }
+
+  /* ── Carbon parts, in pop-ups and in the page's own panels ────────────── */
+  :global(#omrs-workspaces-container),
+  .panel {
+    --cds-interactive: #{$brand-600};
+    --cds-border-interactive: #{$brand-600};
+    --cds-focus: #{$brand-600};
+    --cds-link-primary: #{$brand-700};
+    --cds-link-primary-hover: #{$brand-700};
+    --cds-layer: #{$surface-2};
+    --cds-layer-01: #{$surface-2};
+
+    // The vitals form draws one box around each number and its unit
+    [class*='vitals-biometrics-input__inputContainer'] {
+      @include control;
+      overflow: hidden;
+
+      input,
+      textarea {
+        border: 0;
+        border-radius: 0;
+        background: $surface;
+      }
+    }
+
+    // Nepali date fields
+    input[placeholder*='(BS)'] {
+      @include control;
+    }
+
+    :global(.cds--accordion__wrapper),
+    :global(.cds--accordion__content) {
+      background: $surface;
+    }
+
+    :global(.cds--accordion__title) {
+      font: 600 15px/1.3 $font;
+    }
+
+    :global(.cds--btn) {
+      border-radius: 8px;
+      font-family: $font;
+      font-weight: 600;
+      box-shadow: none;
+    }
+
+    :global(.cds--btn--primary) {
+      background: $brand-600;
+      border-color: $brand-600;
+      color: #fff;
+
+      &:hover {
+        background: $brand-700;
+      }
+
+      &:disabled {
+        background: #e4eaef;
+        border-color: #e4eaef;
+        color: $muted;
+      }
+    }
+
+    :global(.cds--btn--secondary),
+    :global(.cds--btn--tertiary) {
+      background: $surface;
+      border: 1px solid $line-2;
+      color: $ink-2;
+
+      &:hover {
+        background: $surface-2;
+        color: $ink;
+      }
+    }
+
+    :global(.cds--btn--ghost) {
+      color: $brand-700;
+
+      &:hover {
+        background: $brand-50;
+        color: $brand-700;
+      }
+    }
+
+    :global(.cds--text-input),
+    :global(.cds--text-area),
+    :global(.cds--select-input),
+    :global(.cds--date-picker__input),
+    :global(.cds--search-input),
+    :global(.cds--number input),
+    :global(.cds--list-box) {
+      @include control;
+    }
+
+    :global(.cds--list-box) {
+      :global(.cds--text-input) {
+        border: 0;
+      }
+
+      :global(.cds--list-box__menu) {
+        border-radius: 8px;
+        background: $surface;
+      }
+    }
+
+    :global(.cds--number__controls) {
+      inset-block-end: 1px;
+    }
+
+    :global(.cds--label),
+    :global(.cds--fieldset legend) {
+      font: 600 13px/1.4 $font;
+      color: $ink-2;
+    }
+
+    :global(.cds--tag) {
+      border-radius: 6px;
+      font-family: $font;
+      font-weight: 500;
+    }
+
+    :global(.cds--tile) {
+      background: $surface-2;
+      border: 1px solid $line;
+      border-radius: 8px;
+    }
+
+    /* Tables */
+    :global(.cds--data-table) {
+      font-family: $font;
+      background: $surface;
+
+      th {
+        background: $surface-2;
+        color: $muted;
+        font: 600 13px/1.3 $font;
+        border-block-end: 1px solid $line;
+      }
+
+      td {
+        background: $surface;
+        color: $ink;
+        border-block-end: 1px solid $line;
+        border-block-start: 0;
+      }
+
+      tbody tr:hover td {
+        background: $surface-2;
+      }
+    }
+
+    /* Messages: light, not a black bar */
+    :global(.cds--inline-notification) {
+      max-inline-size: none;
+      background: $info-bg;
+      border: 1px solid $info-line;
+      border-radius: 8px;
+      color: $ink;
+
+      :global(.cds--inline-notification__icon) {
+        fill: $info;
+      }
+
+      * {
+        color: $ink;
+      }
+    }
+
+    :global(.cds--inline-notification--warning) {
+      background: $warn-bg;
+      border-color: $warn-line;
+    }
+
+    :global(.cds--inline-notification--error) {
+      background: $crit-bg;
+      border-color: $crit-line;
+
+      :global(.cds--inline-notification__icon) {
+        fill: $crit;
+      }
+    }
+
+    :focus-visible {
+      outline-color: $brand-600;
+    }
+  }
+
+  /* ── More menu ────────────────────────────────────────────────────────── */
+  :global(.cds--menu) {
+    padding: 6px;
+    background: $surface;
+    border: 1px solid $line;
+    border-radius: 10px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+
+    :global(.cds--menu-item) {
+      block-size: 40px;
+      border-radius: 6px;
+      color: $ink-2;
+      font-family: $font;
+
+      &:hover,
+      &:focus {
+        background: $brand-50;
+        color: $brand-700;
+        outline: none;
+      }
+
+      &:focus-visible {
+        outline: 2px solid $brand-600;
+        outline-offset: -2px;
+      }
+    }
+
+    :global(.cds--menu-item__label) {
+      font: 500 14px/1.3 $font;
+    }
+
+    :global(.cds--menu-item-divider) {
+      background: $line;
+      margin-block: 6px;
+    }
+  }
+}

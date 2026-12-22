@@ -1,0 +1,625 @@
+// Doctor snapshot – NidanEHR redesign. Same tokens as items.scss / consult.scss:
+// teal brand, red only for patient safety (allergies), amber for "check this".
+$font: 'Inter', 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+$brand-700: #0b5f7a;
+$brand-600: #0e7490;
+$brand-100: #d6eef4;
+$brand-50: #eef7fa;
+$surface: #ffffff;
+$surface-2: #f8fafc;
+$line: #e3e8ef;
+$ink: #0f172a;
+$ink-2: #334155;
+$muted: #64748b;
+$crit: #b91c1c;
+$crit-bg: #fef2f2;
+$crit-line: #fecaca;
+$warn: #b45309;
+$warn-bg: #fffbeb;
+$warn-line: #fde68a;
+$ok: #047857;
+$info: #1d4ed8;
+$info-bg: #eff6ff;
+$info-line: #bfdbfe;
+$r: 10px;
+$sh-1: 0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 1px rgba(15, 23, 42, 0.04);
+
+.snapshot {
+  font-family: $font;
+  -webkit-font-smoothing: antialiased;
+  color: $ink;
+  font-size: 14px;
+  line-height: 1.45;
+  font-variant-numeric: tabular-nums;
+  background: $surface;
+  border: 1px solid $line;
+  border-radius: $r;
+  box-shadow: $sh-1;
+  margin-bottom: 16px;
+  overflow: hidden;
+  container-type: inline-size;
+}
+
+// 1. Today
+.today {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 16px 18px 14px;
+  background: linear-gradient(180deg, $brand-50 0%, $surface 100%);
+  border-bottom: 1px solid $line;
+
+  @container (max-width: 640px) {
+    flex-direction: column;
+  }
+}
+
+.todayMain {
+  min-width: 0;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: $brand-700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.liveDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: $ok;
+  box-shadow: 0 0 0 3px rgba(4, 120, 87, 0.15);
+}
+
+.complaint {
+  margin: 6px 0 10px;
+  font-size: 20px;
+  line-height: 1.3;
+  font-weight: 600;
+  color: $ink;
+}
+
+.complaintEmpty {
+  font-size: 16px;
+  font-weight: 500;
+  color: $muted;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 500;
+  color: $ink-2;
+  background: $surface;
+  border: 1px solid $line;
+}
+
+.chipCrit {
+  color: $crit;
+  background: $crit-bg;
+  border-color: $crit-line;
+  font-weight: 600;
+}
+
+.chipInfo {
+  color: $info;
+  background: $info-bg;
+  border-color: $info-line;
+}
+
+.chipMuted {
+  color: $muted;
+  background: $surface-2;
+}
+
+.dxLabel {
+  align-self: center;
+  margin-right: 2px;
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: $muted;
+}
+
+// Primary diagnosis of the visit: brand outline so it stands out from secondary ones.
+.chipPrimary {
+  color: $brand-700;
+  border-color: $brand-600;
+  font-weight: 600;
+}
+
+.chipTag {
+  margin-left: 6px;
+  padding: 0 6px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 600;
+  color: $warn;
+  background: $warn-bg;
+}
+
+.actions {
+  display: flex;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.btn {
+  font: inherit;
+  font-weight: 600;
+  font-size: 13.5px;
+  padding: 8px 14px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s, border-color 0.12s;
+
+  &:focus-visible {
+    outline: 2px solid $brand-600;
+    outline-offset: 2px;
+  }
+}
+
+.btnPrimary {
+  color: #fff;
+  background: $brand-600;
+  border: 1px solid $brand-600;
+
+  &:hover {
+    background: $brand-700;
+  }
+}
+
+.btnGhost {
+  color: $brand-700;
+  background: $surface;
+  border: 1px solid $brand-100;
+
+  &:hover {
+    border-color: $brand-600;
+  }
+}
+
+// 2. Vitals
+.vitals {
+  padding: 12px 18px 14px;
+  border-bottom: 1px solid $line;
+}
+
+.vitalsHead {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.sectionTitle {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 600;
+  color: $muted;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.when {
+  font-size: 12.5px;
+  color: $muted;
+}
+
+.whenWarn {
+  color: $warn;
+  font-weight: 500;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 8px;
+
+  @container (max-width: 760px) {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.tile {
+  padding: 8px 10px;
+  border: 1px solid $line;
+  border-radius: 8px;
+  background: $surface-2;
+}
+
+.tileFlag {
+  background: $warn-bg;
+  border-color: $warn-line;
+
+  .tileValue {
+    color: $warn;
+  }
+}
+
+.tileLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: 12px;
+  color: $muted;
+  font-weight: 500;
+}
+
+.tileBadge {
+  font-size: 10.5px;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: $warn;
+}
+
+.tileValue {
+  margin-top: 2px;
+  font-size: 18px;
+  font-weight: 600;
+  color: $ink;
+  white-space: nowrap;
+}
+
+.tileSub {
+  font-size: 12px;
+  color: $muted;
+}
+
+.unit {
+  font-size: 12px;
+  font-weight: 500;
+  color: $muted;
+}
+
+.dash {
+  color: $muted;
+  font-weight: 400;
+}
+
+.trend {
+  margin-left: 4px;
+  font-size: 10px;
+  color: $muted;
+  vertical-align: middle;
+}
+
+// 3. Last visit + results
+.context {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+  @container (max-width: 640px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.panel {
+  padding: 12px 18px 14px;
+
+  & + & {
+    border-left: 1px solid $line;
+
+    @container (max-width: 640px) {
+      border-left: 0;
+      border-top: 1px solid $line;
+    }
+  }
+
+  .sectionTitle {
+    margin-bottom: 8px;
+  }
+}
+
+.empty {
+  margin: 0;
+  color: $muted;
+}
+
+.lastMeta {
+  color: $ink-2;
+}
+
+.lastComplaint {
+  margin-top: 2px;
+  color: $muted;
+  font-style: italic;
+}
+
+.dxList {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 3px 0;
+  }
+
+  li::before {
+    content: '';
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: $brand-600;
+    flex-shrink: 0;
+  }
+}
+
+.dxName {
+  font-weight: 500;
+}
+
+.dxTag {
+  font-size: 11px;
+  padding: 0 6px;
+  border-radius: 4px;
+  color: $muted;
+  background: $surface-2;
+  border: 1px solid $line;
+}
+
+.results {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+    padding: 5px 0;
+    border-bottom: 1px dashed $line;
+
+    &:last-child {
+      border-bottom: 0;
+    }
+  }
+}
+
+.resultName {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resultValue {
+  font-weight: 600;
+  text-align: right;
+}
+
+.resultDate {
+  grid-column: 1 / -1;
+  font-size: 12px;
+  color: $muted;
+}
+
+.resultFlagged .resultValue {
+  color: $warn;
+}
+
+// Earlier value of the same test, muted, so the direction (13200 → 9200) reads at a glance.
+.previous {
+  margin-left: 4px;
+  font-size: 12px;
+  font-weight: 500;
+  color: $muted;
+}
+
+.flagHigh {
+  margin-left: 6px;
+  font-size: 11px;
+  font-weight: 700;
+  color: $warn;
+}
+
+// 4. Medicines and pending tests, plus history links
+.contextNext {
+  border-top: 1px solid $line;
+}
+
+.panelHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+
+  .sectionTitle {
+    margin-bottom: 0;
+  }
+}
+
+.vitalsHead .historyLink {
+  margin-left: auto;
+}
+
+// Visible, but quieter than the primary buttons: a tinted pill the doctor can spot at a glance.
+.historyLink {
+  display: inline-flex;
+  align-items: center;
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: $brand-700;
+  background: $brand-50;
+  border: 1px solid $brand-100;
+  text-decoration: none;
+  white-space: nowrap;
+
+  &:hover {
+    background: $brand-100;
+    border-color: $brand-600;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-600;
+    outline-offset: 2px;
+  }
+}
+
+.count {
+  display: inline-block;
+  margin-left: 6px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 11px;
+  color: $warn;
+  background: $warn-bg;
+  border: 1px solid $warn-line;
+  letter-spacing: 0;
+}
+
+.rows {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+
+  li {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 10px;
+    padding: 6px 0;
+    border-top: 1px solid $line;
+
+    &:first-child {
+      border-top: 0;
+      padding-top: 0;
+    }
+  }
+}
+
+.rowName {
+  font-weight: 600;
+  color: $ink;
+  min-width: 0;
+}
+
+.rowSub {
+  grid-column: 1;
+  font-size: 12.5px;
+  color: $ink-2;
+}
+
+.rows .resultDate {
+  grid-column: 2;
+  grid-row: 1;
+  align-self: start;
+}
+
+.plan {
+  margin-top: 8px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: $surface-2;
+  border: 1px solid $line;
+  font-size: 13px;
+  color: $ink-2;
+}
+
+.planLabel {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: $muted;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 2px;
+}
+
+// 5. Imaging report and full-width rows
+.panelWide {
+  grid-column: 1 / -1;
+}
+
+.imagingHead {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.imagingMeta {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+// Eye button: opens the study in the image viewer. Brand-filled when images exist, grey until then.
+.viewImages {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  border: 1px solid $brand-600;
+  background: $brand-600;
+  color: #fff;
+  cursor: pointer;
+  fill: currentColor;
+
+  svg {
+    fill: currentColor;
+  }
+
+  &:hover:not(:disabled) {
+    background: $brand-700;
+    border-color: $brand-700;
+  }
+
+  &:focus-visible {
+    outline: 2px solid $brand-600;
+    outline-offset: 2px;
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    background: #f1f5f9;
+    border-color: $line;
+    color: #94a3b8;
+  }
+}
+
+.impression {
+  margin: 4px 0 0;
+  color: $ink;
+}
+
+.findings {
+  margin-top: 6px;
+  font-size: 13px;
+  color: $ink-2;
+
+  summary {
+    cursor: pointer;
+    font-size: 12.5px;
+    font-weight: 600;
+    color: $brand-700;
+    margin-bottom: 2px;
+  }
+}

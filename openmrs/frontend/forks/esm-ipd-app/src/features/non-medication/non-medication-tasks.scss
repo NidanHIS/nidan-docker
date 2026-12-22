@@ -1,0 +1,44 @@
+.container {
+  padding: 1rem 0;
+
+  .filtersWrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 1rem;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    .shiftControls {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+
+      .shiftButtons {
+        display: flex;
+        gap: 0.25rem;
+      }
+
+      .shiftTime {
+        font-size: 0.875rem;
+        color: var(--cds-text-02, #525252);
+      }
+    }
+
+    .statusFilter {
+      width: 200px;
+    }
+  }
+
+  .actionButtons {
+    display: flex;
+    gap: 0.25rem;
+  }
+
+  .emptyCell {
+    text-align: center;
+    padding: 2rem;
+    color: var(--cds-text-03, #a8a8a8);
+    font-style: italic;
+  }
+}

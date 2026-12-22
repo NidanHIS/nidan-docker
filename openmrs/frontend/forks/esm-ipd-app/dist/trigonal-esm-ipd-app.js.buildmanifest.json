@@ -1,0 +1,829 @@
+{
+  "chunks": [
+    {
+      "rendered": false,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "reused as split chunk (cache group: default)",
+      "size": 126,
+      "sizes": {
+        "consume-shared": 126
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [],
+      "auxiliaryFiles": [],
+      "hash": "a32f98bb7adfbe71",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "split chunk (cache group: defaultVendors)",
+      "size": 583732,
+      "sizes": {
+        "javascript": 583732
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app"
+      ],
+      "files": [
+        "14.6cc1a759.js"
+      ],
+      "auxiliaryFiles": [
+        "14.6cc1a759.js.map"
+      ],
+      "hash": "d6a755f898c3d6f1",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "size": 47321,
+      "sizes": {
+        "javascript": 47321
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "41.f94d14fb.js"
+      ],
+      "auxiliaryFiles": [
+        "41.f94d14fb.js.map"
+      ],
+      "hash": "3f77d4cd9e6d68a7",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": false,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "reused as split chunk (cache group: default)",
+      "size": 42,
+      "sizes": {
+        "consume-shared": 42
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [],
+      "auxiliaryFiles": [],
+      "hash": "a99fa39fc5365616",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "size": 733777,
+      "sizes": {
+        "javascript": 733693,
+        "consume-shared": 84
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app"
+      ],
+      "files": [
+        "102.8ddf1606.js"
+      ],
+      "auxiliaryFiles": [
+        "102.8ddf1606.js.map"
+      ],
+      "hash": "051f0c50aea77cc1",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "split chunk (cache group: defaultVendors)",
+      "size": 1607689,
+      "sizes": {
+        "javascript": 1607689
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "110.065e6bf1.js"
+      ],
+      "auxiliaryFiles": [
+        "110.065e6bf1.js.map"
+      ],
+      "hash": "db67353828588fa8",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": false,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "size": 42,
+      "sizes": {
+        "consume-shared": 42
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [],
+      "auxiliaryFiles": [],
+      "hash": "4d549bac91365e56",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "split chunk (cache group: defaultVendors)",
+      "size": 3977708,
+      "sizes": {
+        "javascript": 3977708
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "168.001ebb69.js"
+      ],
+      "auxiliaryFiles": [
+        "168.001ebb69.js.map"
+      ],
+      "hash": "5b03391af9c07900",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "reused as split chunk (cache group: defaultVendors)",
+      "size": 163792,
+      "sizes": {
+        "javascript": 163792
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "184.21387bd0.js"
+      ],
+      "auxiliaryFiles": [
+        "184.21387bd0.js.map"
+      ],
+      "hash": "3362f7ebf6790e9e",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "size": 36129,
+      "sizes": {
+        "javascript": 36129
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "225.5002a64c.js"
+      ],
+      "auxiliaryFiles": [
+        "225.5002a64c.js.map"
+      ],
+      "hash": "e522dd91e87e2af7",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": false,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "reused as split chunk (cache group: default)",
+      "size": 42,
+      "sizes": {
+        "consume-shared": 42
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [],
+      "auxiliaryFiles": [],
+      "hash": "0b1c9e22f3e62d27",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "size": 337922,
+      "sizes": {
+        "javascript": 337922
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "246.0e5d8486.js"
+      ],
+      "auxiliaryFiles": [
+        "246.0e5d8486.js.map"
+      ],
+      "hash": "d17d8312802e030c",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "reused as split chunk (cache group: defaultVendors)",
+      "size": 315340,
+      "sizes": {
+        "javascript": 315340
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "282.48e80329.js"
+      ],
+      "auxiliaryFiles": [
+        "282.48e80329.js.map"
+      ],
+      "hash": "209c126b26f7ecf6",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "split chunk (cache group: defaultVendors)",
+      "size": 48930,
+      "sizes": {
+        "javascript": 48930
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "311.42efc61f.js"
+      ],
+      "auxiliaryFiles": [
+        "311.42efc61f.js.map"
+      ],
+      "hash": "5ba373cc23359d9d",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "split chunk (cache group: defaultVendors)",
+      "size": 137481,
+      "sizes": {
+        "javascript": 137481
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "342.49c76ba3.js"
+      ],
+      "auxiliaryFiles": [
+        "342.49c76ba3.js.map"
+      ],
+      "hash": "726df3c916c47761",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "split chunk (cache group: default)",
+      "size": 46948,
+      "sizes": {
+        "javascript": 46948
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "377.dc3fbbb5.js"
+      ],
+      "auxiliaryFiles": [
+        "377.dc3fbbb5.js.map"
+      ],
+      "hash": "72e28fe003cb9b25",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "size": 11746,
+      "sizes": {
+        "javascript": 11746
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "422.715e8e24.js"
+      ],
+      "auxiliaryFiles": [
+        "422.715e8e24.js.map"
+      ],
+      "hash": "4f406259f0b0f112",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "size": 1491,
+      "sizes": {
+        "javascript": 1491
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "426.d5d7ee78.js"
+      ],
+      "auxiliaryFiles": [
+        "426.d5d7ee78.js.map"
+      ],
+      "hash": "b703790808a61388",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "size": 5845,
+      "sizes": {
+        "javascript": 5845
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "441.6b43be33.js"
+      ],
+      "auxiliaryFiles": [
+        "441.6b43be33.js.map"
+      ],
+      "hash": "0d5706af83f25d6c",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "split chunk (cache group: defaultVendors)",
+      "size": 980161,
+      "sizes": {
+        "javascript": 980161
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "449.e7db35ef.js"
+      ],
+      "auxiliaryFiles": [
+        "449.e7db35ef.js.map"
+      ],
+      "hash": "86f9a5c55e873666",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "split chunk (cache group: defaultVendors)",
+      "size": 117421,
+      "sizes": {
+        "javascript": 117421
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "495.56446625.js"
+      ],
+      "auxiliaryFiles": [
+        "495.56446625.js.map"
+      ],
+      "hash": "14578a483c69e5b4",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "size": 7120,
+      "sizes": {
+        "javascript": 7120
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "540.0e2d790e.js"
+      ],
+      "auxiliaryFiles": [
+        "540.0e2d790e.js.map"
+      ],
+      "hash": "1c1cc8342d23fcec",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "size": 554,
+      "sizes": {
+        "javascript": 554
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "606.7ea14750.js"
+      ],
+      "auxiliaryFiles": [
+        "606.7ea14750.js.map"
+      ],
+      "hash": "a3da36e29acabd9a",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "reused as split chunk (cache group: defaultVendors)",
+      "size": 82840,
+      "sizes": {
+        "javascript": 82840
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "635.02799b56.js"
+      ],
+      "auxiliaryFiles": [
+        "635.02799b56.js.map"
+      ],
+      "hash": "bdd5fd9de28cbcbc",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": true,
+      "entry": true,
+      "recorded": false,
+      "size": 4098844,
+      "sizes": {
+        "consume-shared": 252,
+        "javascript": 4074752,
+        "share-init": 420,
+        "runtime": 23420
+      },
+      "names": [
+        "main"
+      ],
+      "idHints": [],
+      "runtime": [
+        "main"
+      ],
+      "files": [
+        "main.js"
+      ],
+      "auxiliaryFiles": [
+        "main.js.map"
+      ],
+      "hash": "63172ef292a60dd1",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "size": 143275,
+      "sizes": {
+        "javascript": 143275
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "793.7cb48e26.js"
+      ],
+      "auxiliaryFiles": [
+        "793.7cb48e26.js.map"
+      ],
+      "hash": "c507247696636ce8",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "split chunk (cache group: defaultVendors)",
+      "size": 379362,
+      "sizes": {
+        "javascript": 379362
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "815.12c65224.js"
+      ],
+      "auxiliaryFiles": [
+        "815.12c65224.js.map"
+      ],
+      "hash": "c0e9dae1d4da3a32",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": true,
+      "entry": true,
+      "recorded": false,
+      "size": 23384,
+      "sizes": {
+        "javascript": 42,
+        "share-init": 420,
+        "runtime": 22922
+      },
+      "names": [
+        "@trigonal/esm-ipd-app"
+      ],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app"
+      ],
+      "files": [
+        "trigonal-esm-ipd-app.js"
+      ],
+      "auxiliaryFiles": [
+        "trigonal-esm-ipd-app.js.map"
+      ],
+      "hash": "d5b2a2b62cc83fec",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": false,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "reused as split chunk (cache group: default)",
+      "size": 126,
+      "sizes": {
+        "consume-shared": 126
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [],
+      "auxiliaryFiles": [],
+      "hash": "4ec4c1e772b4b5bf",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "size": 2201,
+      "sizes": {
+        "javascript": 2201
+      },
+      "names": [],
+      "idHints": [],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "888.35a1851d.js"
+      ],
+      "auxiliaryFiles": [
+        "888.35a1851d.js.map"
+      ],
+      "hash": "1b30ccabf679eb73",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "split chunk (cache group: defaultVendors)",
+      "size": 292172,
+      "sizes": {
+        "javascript": 292172
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "921.3e434214.js"
+      ],
+      "auxiliaryFiles": [
+        "921.3e434214.js.map"
+      ],
+      "hash": "c1697593404eaa14",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "split chunk (cache group: defaultVendors)",
+      "size": 130956,
+      "sizes": {
+        "javascript": 130956
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "961.67591ba8.js"
+      ],
+      "auxiliaryFiles": [
+        "961.67591ba8.js.map"
+      ],
+      "hash": "a91765f1de932818",
+      "childrenByOrder": {}
+    },
+    {
+      "rendered": true,
+      "initial": false,
+      "entry": false,
+      "recorded": false,
+      "reason": "split chunk (cache group: defaultVendors)",
+      "size": 31996,
+      "sizes": {
+        "javascript": 31996
+      },
+      "names": [],
+      "idHints": [
+        "vendors"
+      ],
+      "runtime": [
+        "@trigonal/esm-ipd-app",
+        "main"
+      ],
+      "files": [
+        "993.7e8846eb.js"
+      ],
+      "auxiliaryFiles": [
+        "993.7e8846eb.js.map"
+      ],
+      "hash": "fda1d614030a6d1c",
+      "childrenByOrder": {}
+    }
+  ]
+}

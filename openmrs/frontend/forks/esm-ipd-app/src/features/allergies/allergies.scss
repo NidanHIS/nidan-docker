@@ -1,0 +1,7 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/colors' as *;
+
+.empty {
+  color: $gray-60;
+  padding: $spacing-05;
+}

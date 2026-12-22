@@ -1,0 +1,76 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/colors' as *;
+
+.careViewPage {
+  padding: $spacing-05;
+  min-height: 100vh;
+  background: $gray-10;
+}
+
+.wardSelector {
+  margin-bottom: $spacing-06;
+}
+
+.wardSelectorTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.5;
+  margin-bottom: $spacing-04;
+  color: $gray-100;
+}
+
+.wardChips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-03;
+}
+
+.wardChip {
+  cursor: pointer;
+}
+
+.summarySection {
+  margin-bottom: $spacing-06;
+}
+
+.summaryTiles {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: $spacing-05;
+}
+
+.summaryTile {
+  cursor: pointer;
+  border: 2px solid transparent;
+  transition: border-color 150ms ease;
+
+  &:hover {
+    border-color: $blue-60;
+  }
+}
+
+.summaryTileActive {
+  border-color: $blue-60;
+  background: $blue-10;
+}
+
+.summaryCount {
+  font-size: 2.625rem;
+  font-weight: 300;
+  line-height: 1.19;
+  color: $blue-60;
+  margin-bottom: $spacing-02;
+}
+
+.summaryLabel {
+  font-size: 0.875rem;
+  font-weight: 400;
+  line-height: 1.43;
+  color: $gray-70;
+}
+
+.patientList {
+  background: $white-0;
+  padding: $spacing-05;
+  border-radius: 4px;
+}

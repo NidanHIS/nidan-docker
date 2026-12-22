@@ -1,0 +1,175 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/colors' as *;
+
+.detailsWrap {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-04;
+  margin-bottom: $spacing-05;
+}
+
+/* Admission strip */
+.admissionStrip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-03 $spacing-07;
+  padding: $spacing-04 $spacing-05;
+  background: $blue-10;
+  border-left: 4px solid $blue-60;
+}
+
+.stat {
+  display: flex;
+  flex-direction: column;
+  min-width: 7rem;
+}
+
+.statLabel {
+  font-size: 0.75rem;
+  color: $gray-70;
+}
+
+.statValue {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: $gray-100;
+}
+
+.statStrong {
+  font-size: 1.125rem;
+  color: $blue-70;
+}
+
+/* Allergy bar */
+.allergyBar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: $spacing-02;
+}
+
+.allergyLabel {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: $gray-70;
+  margin-right: $spacing-03;
+}
+
+/* Patient essentials */
+.essentials {
+  border: 1px solid $gray-20;
+  background: $white-0;
+  padding: $spacing-04 $spacing-05;
+}
+
+.sectionTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  margin: 0 0 $spacing-03;
+  color: $gray-100;
+}
+
+.kvWide,
+.kv {
+  display: grid;
+  margin: 0;
+  font-size: 0.875rem;
+
+  dt {
+    color: $gray-70;
+  }
+
+  dd {
+    margin: 0;
+    color: $gray-100;
+    white-space: pre-wrap;
+  }
+}
+
+.kvWide {
+  grid-template-columns: repeat(auto-fill, minmax(9rem, max-content) minmax(10rem, 1fr));
+  gap: $spacing-02 $spacing-05;
+}
+
+.kv {
+  grid-template-columns: minmax(7rem, max-content) 1fr;
+  gap: $spacing-02 $spacing-04;
+}
+
+.missing {
+  color: $gray-50 !important;
+  font-style: italic;
+}
+
+.alert {
+  color: $red-60 !important;
+  font-weight: 600;
+}
+
+/* Kardex */
+.kardex {
+  border: 1px solid $gray-20;
+  background: $white-0;
+  padding: $spacing-04 $spacing-05;
+  margin-bottom: $spacing-05;
+}
+
+.kardexCompact {
+  font-size: 0.8125rem;
+}
+
+.kardexHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $spacing-05;
+  margin-bottom: $spacing-04;
+}
+
+.stamp {
+  font-size: 0.75rem;
+  color: $gray-70;
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+  margin: 0;
+}
+
+.staleTag {
+  margin: 0;
+}
+
+.kardexGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+  gap: $spacing-05 $spacing-07;
+}
+
+.kardexGridCompact {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr));
+  gap: $spacing-03 $spacing-05;
+}
+
+.kardexGroup {
+  min-width: 0;
+}
+
+.groupTitle {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: $blue-70;
+  border-bottom: 1px solid $gray-20;
+  padding-bottom: $spacing-02;
+  margin: 0 0 $spacing-03;
+}
+
+.empty {
+  font-size: 0.875rem;
+  color: $gray-70;
+  margin: 0;
+}

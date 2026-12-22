@@ -1,0 +1,121 @@
+@use '@carbon/react/scss/spacing' as *;
+
+.workspaceLayout {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.requiredIndicator {
+  color: var(--cds-support-error, #da1e28);
+  margin-left: 0.25rem;
+}
+
+.buttonSet {
+  margin-top: auto;
+  padding: $spacing-05 0;
+  border-top: 1px solid var(--cds-border-subtle-01);
+
+  // ButtonSet renders a flex container; force full-width buttons
+  :global(.cds--btn) {
+    flex: 1;
+    max-width: 50%;
+  }
+}
+
+.workspaceContent {
+  padding-bottom: $spacing-02;
+}
+
+
+.taskCard {
+  background-color: var(--cds-layer-01);
+  padding: $spacing-05;
+  border-left: 4px solid var(--cds-accent-blue);
+  margin-bottom: $spacing-05;
+
+  .taskHeaderRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+  }
+
+  .taskTitleGroup {
+    flex: 1;
+  }
+
+  .taskName {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1.125rem;
+  }
+
+  .taskDetails {
+    margin: $spacing-02 0 0;
+    color: var(--cds-text-secondary);
+    font-size: 0.875rem;
+  }
+
+  .scheduledInfo {
+    margin: $spacing-04 0 0;
+    font-size: 0.875rem;
+    color: var(--cds-text-helper);
+  }
+}
+
+.scheduledHeader {
+  display: flex;
+  align-items: center;
+  font-size: 1rem;
+  font-weight: normal;
+  color: var(--cds-text-secondary);
+  padding: $spacing-05 $spacing-05;
+}
+
+.taskTileCard {
+  background-color: var(--cds-layer-01, #f4f4f4);
+  padding: $spacing-03 $spacing-05;
+  margin: $spacing-03 $spacing-05;
+
+  .taskHeaderRow {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: $spacing-03;
+  }
+
+  .taskTitleGroup {
+    flex: 1;
+  }
+
+  .taskTitleWrap {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: $spacing-03;
+  }
+
+  .taskName {
+    margin: 0;
+    font-weight: 600;
+    font-size: 1rem;
+  }
+
+  .rxBadge {
+    margin: 0;
+  }
+
+  .taskDetails {
+    margin: $spacing-02 0 0;
+    color: var(--cds-text-secondary);
+    font-size: 0.875rem;
+  }
+}
+
+.multiDoneToggle {
+  margin-bottom: $spacing-03;
+}
+
+.doneToggle {
+  margin-bottom: $spacing-03;
+}

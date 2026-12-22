@@ -1,0 +1,12 @@
+@use '@carbon/react/scss/spacing' as *;
+
+.navLinkContent {
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+}
+
+.navIcon {
+  flex-shrink: 0;
+  fill: currentColor;
+}

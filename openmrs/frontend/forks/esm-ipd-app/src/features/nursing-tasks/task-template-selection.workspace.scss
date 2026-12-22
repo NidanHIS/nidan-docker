@@ -1,0 +1,50 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/type' as *;
+
+.workspaceContainer {
+  padding: $spacing-05;
+  padding-bottom: 0; // Remove bottom padding to allow footer to stick to the edge
+  display: flex;
+  flex-direction: column;
+  min-height: 100%;
+}
+
+.selectionSection {
+  margin-bottom: $spacing-07;
+  flex: 1; // Allow content to push the footer down
+}
+
+.selectionHeading {
+  @include type-style('heading-02');
+  margin-bottom: $spacing-03;
+}
+
+.selectionSubtext {
+  @include type-style('body-short-01');
+  color: var(--cds-text-secondary);
+  margin-bottom: $spacing-05;
+}
+
+.customizationSection {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-06;
+  flex: 1;
+}
+
+.buttonSet {
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  margin-top: auto;
+  border-top: 1px solid var(--cds-border-subtle-01);
+  background-color: var(--cds-background); // Use background color to ensure opacity
+
+  z-index: 10;
+  box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.08); // Add shadow for better separation
+
+  :global(.cds--btn) {
+    flex: 1;
+    max-width: 50%;
+  }
+}

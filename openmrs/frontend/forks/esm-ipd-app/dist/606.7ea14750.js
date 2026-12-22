@@ -1,0 +1,1 @@
+"use strict";(globalThis.webpackChunk_trigonal_esm_ipd_app=globalThis.webpackChunk_trigonal_esm_ipd_app||[]).push([[606],{54225:(e,a,l)=>{l.r(a),l.d(a,{default:()=>n,immutable:()=>r});var t=l(22272),i=l(14993);const r=e=>(a,l,t)=>(t.revalidateOnFocus=!1,t.revalidateIfStale=!1,t.revalidateOnReconnect=!1,t.refreshInterval=0,e(a,l,t)),n=(0,i.withMiddleware)(t.u,r)}}]);

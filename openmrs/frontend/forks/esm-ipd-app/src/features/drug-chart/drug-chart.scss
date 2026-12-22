@@ -1,0 +1,206 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/colors' as *;
+
+.drugChart {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-04;
+}
+
+.dateNav {
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+}
+
+.dateLabel {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.375;
+  min-width: 120px;
+  text-align: center;
+}
+
+.dateNavSpacer {
+  flex: 1;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: $spacing-02;
+  padding-block-end: $spacing-03;
+}
+
+/* Scrollable container — horizontal scroll only */
+.tableWrapper {
+  overflow-x: auto;
+  overflow-y: visible;
+  border: 1px solid $gray-20;
+  border-radius: 4px;
+
+  /* Carbon's TableContainer sets overflow:hidden which breaks position:sticky
+     on the first column. Override it so the wrapper is the scroll root. */
+  :global(.cds--data-table-container) {
+    overflow: visible;
+  }
+}
+
+.timelineTable {
+  th,
+  td {
+    white-space: nowrap;
+    padding-inline: $spacing-02;
+  }
+
+  tbody tr:nth-child(even) > td {
+    background-color: $gray-10;
+  }
+
+  tbody tr:nth-child(odd) > td {
+    background-color: $white-0;
+  }
+
+  /* currentCol override stays on top of stripe colours */
+  tbody td.currentCol {
+    background-color: $blue-10 !important;
+  }
+}
+
+/*
+ * Sticky first column for drug name.
+ * Uses `inset-inline-start` instead of `left` so the sticky behaviour
+ * works correctly in both LTR and RTL layouts (Arabic).
+ * The separator border uses `border-inline-end` so it appears on the
+ * correct side automatically in both directions.
+ */
+.stickyCol {
+  position: sticky;
+  inset-inline-start: 0;
+  z-index: 2;
+  background: inherit; /* inherit the row stripe colour so it doesn't look detached */
+  min-width: 200px;
+  border-inline-end: 2px solid $gray-20;
+}
+
+/* Sticky header cell for the drug column needs a higher z-index so it
+   floats above both the body sticky cells and the scrolling header cells. */
+thead .stickyCol {
+  z-index: 3;
+  background: $gray-10; /* match Carbon's default thead background */
+}
+
+.hourHeader {
+  min-width: 56px;
+  font-size: 0.625rem;
+  color: $gray-60;
+  padding-inline: 0 !important;
+  text-align: center;
+  overflow: visible;
+  position: relative;
+}
+
+.hourText {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: $gray-80;
+  white-space: nowrap;
+  /* No translateX — let the cell's text-align:center do the work so the
+     label never bleeds left behind the sticky drug column */
+}
+
+[dir='rtl'] .hourText {
+  /* nothing extra needed — text-align:center is direction-agnostic */
+}
+
+/* Remove the old first-child special case — no longer needed */
+
+.slotCell.fullHour {
+  border-inline-end: 1px dashed $gray-30;
+}
+
+.slotCell.halfHour {
+  border-inline-end: 1px solid $gray-20;
+}
+
+.slotCell {
+  vertical-align: middle;
+  padding: 0 !important;
+  text-align: center;
+}
+
+.cellContent {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 32px;
+  gap: $spacing-01;
+}
+
+.slotTag {
+  cursor: pointer;
+  user-select: none;
+  min-width: 28px;
+  justify-content: center;
+}
+
+.drugCell {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.drugName {
+  font-size: 0.875rem;
+  font-weight: 600;
+  line-height: 1.29;
+}
+
+.drugMeta {
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.33;
+  color: $gray-60;
+}
+
+.emptyState {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: $spacing-04;
+  padding: $spacing-06;
+  color: $gray-60;
+}
+
+.shiftControls {
+  display: flex;
+  align-items: center;
+  gap: $spacing-05;
+  flex-wrap: wrap;
+
+  .shiftButtons {
+    display: flex;
+    gap: $spacing-03;
+  }
+}
+
+/* Removed legacy split grid classes */
+
+.adminHistory {
+  display: flex;
+  align-items: center;
+  gap: $spacing-02;
+  margin-top: $spacing-02;
+  font-size: 0.75rem;
+}
+
+.adminTime {
+  color: $gray-70;
+}
+
+.lateAdmin {
+  color: $red-60;
+}

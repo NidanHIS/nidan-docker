@@ -1,0 +1,128 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/colors' as *;
+
+.nursingTasks {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-04;
+}
+
+.taskFilters {
+  display: flex;
+  justify-content: space-between;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.5rem;
+  align-items: center;
+  margin-bottom: $spacing-05;
+}
+
+.empty {
+  color: $gray-60;
+  padding: $spacing-05;
+}
+
+.shiftControls {
+  display: flex;
+  align-items: center;
+  gap: $spacing-05;
+  margin-bottom: $spacing-05;
+  flex-wrap: wrap;
+
+  .shiftButtons {
+    display: flex;
+    gap: $spacing-03;
+  }
+}
+
+.shiftRange {
+  display: flex;
+  align-items: center;
+  gap: $spacing-02;
+  font-size: 0.875rem;
+  white-space: nowrap;
+}
+
+.filters {
+  /* margin-bottom moved to .header */
+}
+
+.tileGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: $spacing-05;
+}
+
+.taskTile {
+  padding: $spacing-05;
+  border: 1px solid $gray-30;
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-03;
+
+  &.completedTask {
+    background-color: $gray-10;
+    opacity: 0.8;
+  }
+
+  &.disabledTask {
+    cursor: not-allowed;
+    background-color: $gray-10;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+}
+
+.tileHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: $spacing-03;
+}
+
+.tileIcon {
+  color: $blue-60;
+}
+
+.tileTitle {
+  flex-grow: 1;
+  font-weight: 600;
+}
+
+.completedText {
+  text-decoration: line-through;
+  color: $gray-60;
+}
+
+.tileSubtext {
+  font-weight: 400;
+  font-size: 0.875rem;
+  color: $gray-60;
+}
+
+.tileTime {
+  display: flex;
+  align-items: center;
+  gap: $spacing-02;
+
+  .lateTime {
+    color: $red-60;
+    font-weight: 600;
+  }
+
+  .onTime {
+    color: $green-50;
+    font-weight: 600;
+  }
+}
+
+.tileFooter {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: $gray-60;
+  margin-top: $spacing-03;
+}

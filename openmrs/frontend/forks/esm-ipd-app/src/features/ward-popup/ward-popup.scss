@@ -1,0 +1,110 @@
+// Same layout as the patient chart's workspace-popup.scss, which is not loaded on the ward page.
+// The selectors follow the framework's window structure (its class names are hashed).
+
+$windows: '#omrs-workspaces-container > div > div:first-child';
+$current: '#{$windows} > div:last-child > div';
+
+@media (min-width: 900px) {
+  :global(body.nidan-ward-popup) {
+    &::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 8999;
+    }
+
+    :global(#omrs-workspaces-container) {
+      z-index: 9000;
+    }
+
+    // Fixed positioning breaks inside a contained/transformed ancestor.
+    :global(#omrs-workspaces-container > div) {
+      contain: none;
+      transform: none;
+      will-change: auto;
+    }
+
+    :global(#{$current}) {
+      --workspaceWidth: min(880px, calc(100vw - 120px));
+    }
+
+    // A form opened from inside a window (e.g. a note picked from "Clinical forms") is
+    // stacked on top of it as another panel. In a popup only the top one is shown: the
+    // ones under it would otherwise stay open as a side panel behind the popup. They are
+    // only hidden, not closed, so closing the note goes back to them.
+    :global(#{$windows} > div:not(:last-child)) {
+      display: none;
+    }
+
+    // The spacer shrinks the chart to make room for a side panel; a popup needs none.
+    :global(#{$current} > div:first-child) {
+      display: none;
+    }
+
+    :global(#{$current} > div:nth-child(2)) {
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      bottom: auto;
+      inset-inline-end: auto;
+      height: min(88vh, 920px);
+      transform: translate(-50%, -50%);
+      transition: none;
+      border-radius: 12px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.35);
+    }
+
+    :global(#{$current} > div:nth-child(2) > div) {
+      border-inline-start: 0;
+    }
+
+    // The popup is shorter than the full-height side panel, so keep forms' Save/Discard
+    // row (a ButtonSet directly in the form, e.g. vitals, visit note) pinned to the bottom.
+    :global(#{$current} > div:nth-child(2) form > .cds--btn-set) {
+      position: sticky;
+      bottom: 0;
+      z-index: 2;
+    }
+
+    // O3 JSON forms (form engine) size themselves to the full window height
+    // (100vh - header), which pushes their Cancel / Save row below the popup. Fit them to
+    // the popup instead: popup height minus its title bar.
+    :global(#{$current} > div:nth-child(2) form[class*='form-engine__form']) {
+      height: calc(min(88vh, 920px) - 3.0625rem) !important;
+      max-height: none !important;
+    }
+
+    :global(#{$current} > div:nth-child(2) [class*='form-engine__formContentInner']) {
+      height: 100% !important;
+    }
+
+    :global(#{$current} > div:nth-child(2) [class*='form-engine__formBody']) {
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+    }
+  }
+}
+
+:global(.nidan-ward-close) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #0f172a;
+  cursor: pointer;
+
+  &:hover {
+    background: rgba(15, 23, 42, 0.1);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #0f7490;
+    outline-offset: -2px;
+  }
+}

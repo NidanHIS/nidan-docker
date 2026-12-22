@@ -1,0 +1,36 @@
+// The IPD page's design tokens, shared by its style files.
+$font:
+  'Inter',
+  'IBM Plex Sans',
+  system-ui,
+  -apple-system,
+  'Segoe UI',
+  sans-serif;
+$brand-700: #0b5f7a;
+$brand-600: #0e7490;
+$brand-100: #d6eef4;
+$brand-50: #eef7fa;
+$bg: #f4f6f9;
+$surface: #ffffff;
+$surface-2: #f8fafc;
+$line: #e3e8ef;
+$line-2: #cbd5e1;
+$ink: #0f172a;
+$ink-2: #334155;
+$muted: #5b6b80;
+$crit: #c81e1e;
+$crit-bg: #fef2f2;
+$crit-line: #fecaca;
+$warn: #92400e;
+$warn-bg: #fffbeb;
+$warn-line: #fde68a;
+$ok: #15803d;
+$ok-bg: #f0fdf4;
+$ok-line: #bbf7d0;
+$info: #1d4ed8;
+$info-bg: #eff6ff;
+$info-line: #bfdbfe;
+$r: 10px;
+$sh-1:
+  0 1px 2px rgba(15, 23, 42, 0.06),
+  0 1px 1px rgba(15, 23, 42, 0.04);

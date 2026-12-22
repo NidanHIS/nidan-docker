@@ -1,0 +1,20 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/colors' as *;
+
+.vitalsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-06;
+  width: 100%;
+}
+
+.tableSection {
+  // background-color: $layer-01;
+  padding: $spacing-04;
+  // border: 1px solid grey;
+}
+
+.sectionTitle {
+  font-size: 16px;
+  margin-bottom: $spacing-04;
+}

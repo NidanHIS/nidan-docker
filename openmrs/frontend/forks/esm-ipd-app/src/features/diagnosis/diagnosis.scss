@@ -1,0 +1,33 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/colors' as *;
+
+.emptyState {
+  color: $gray-60;
+  padding: $spacing-05;
+}
+
+.expandedRow {
+  padding: $spacing-05;
+}
+
+.expandedContainer {
+  display: flex;
+  padding-left: $spacing-05;
+  border-left: 2px solid $blue-60;
+}
+
+.copy {
+  display: flex;
+  flex-direction: column;
+  gap: $spacing-02;
+  color: $gray-80;
+}
+
+.metadata {
+  font-size: 0.875rem;
+  line-height: 1.25;
+}
+
+.hiddenRow {
+  display: none;
+}

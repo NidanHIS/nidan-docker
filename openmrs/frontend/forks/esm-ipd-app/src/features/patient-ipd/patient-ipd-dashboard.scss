@@ -1,0 +1,73 @@
+@use '@carbon/react/scss/spacing' as *;
+@use '@carbon/react/scss/colors' as *;
+
+.ipdPage {
+  padding: $spacing-05;
+}
+
+.pageHeader {
+  display: flex;
+  align-items: center;
+  gap: $spacing-03;
+  margin-bottom: $spacing-05;
+  padding-bottom: $spacing-04;
+  border-bottom: 1px solid $gray-20;
+}
+
+.pageHeaderIcon {
+  flex-shrink: 0;
+  fill: $blue-60;
+}
+
+.pageHeaderTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.4;
+  margin: 0;
+  color: $gray-100;
+}
+
+.bannerSection {
+  margin-bottom: $spacing-06;
+}
+
+.skeleton {
+  padding: $spacing-07;
+}
+
+.sectionsContainer {
+  // :global(.cds--accordion__item) {
+  //   isolation: isolate;
+  // }
+
+  :global(.cds--accordion__item--active) {
+    background: $white-0;
+  }
+
+  :global(.cds--accordion__content) {
+    padding-right: 16px;
+  }
+
+  // // Neutralize z-index on Carbon table header so it stays inside its accordion item
+  // :global(.cds--accordion__content .cds--table-toolbar),
+  // :global(.cds--accordion__content .cds--data-table-header) {
+  //   position: relative;
+  //   z-index: 1;
+  // }
+
+  // :global(.cds--accordion__item--active) {
+  //   :global(.cds--accordion__wrapper),
+  //   :global(.cds--accordion__content) {
+  //     height: auto !important;
+  //     max-height: none !important;
+  //     max-block-size: none !important;
+  //     overflow: visible !important;
+  //   }
+  // }
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: flex-end;
+  padding-bottom: $spacing-03;
+}
