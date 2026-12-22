@@ -154,7 +154,7 @@ const VisitSummary: React.FC<VisitSummaryProps> = ({ visit, patientUuid }) => {
             {t('encounters_title', 'Encounters')}
           </Tab>        
           <Tab className={styles.tab} id="assigned-doctor-tab">
-            {t('assignedDoctor', 'Assigned Doctors')}
+            {t('assignedDoctors', 'Assigned doctors')}
           </Tab>
           {extensions?.map((extension, index) => (
             <Tab key={index} className={styles.tab} id={`${extension.meta.title || index}-tab`}>

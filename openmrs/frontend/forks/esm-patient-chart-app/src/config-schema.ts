@@ -208,6 +208,14 @@ export const esmPatientChartSchema = {
     _description: 'Whether to require an active visit for the encounter tile',
     _default: true,
   },
+  itemsOverview: {
+    showMedicines: {
+      _type: Type.Boolean,
+      _default: true,
+      _description:
+        'Show the active medicines list in the allergies/problems panel on the summary. Turn off when the doctor snapshot already lists current medicines, so they are not shown twice.',
+    },
+  },
   drugOrderTypeUUID: {
     _type: Type.UUID,
     _description: "UUID for the 'Drug' order type to fetch medications",
@@ -222,6 +230,70 @@ export const esmPatientChartSchema = {
     _type: Type.ConceptUuid,
     _description: 'Concept UUID for the primary cause of death',
     _default: '0249a235-db19-46c7-abda-7bbd61563821',
+  },
+  doctorSnapshot: {
+    labResultCount: {
+      _type: Type.Number,
+      _default: 6,
+      _description: 'How many recent lab results the doctor snapshot lists.',
+    },
+    labCatalogueConcept: {
+      _type: Type.String,
+      _default: '',
+      _description:
+        'Concept set of the lab test catalogue (departments → tests → components). Lets the lab report put results that arrived without an order (e.g. from OpenELIS) under the right test. Empty: such results are listed under their encounter type.',
+    },
+    labReportEncounterTypeUuid: {
+      _type: Type.String,
+      _default: '',
+      _description:
+        'Encounter type the lab saves results in. Empty: the lab report looks at all of the patient\'s encounters for results linked to an order.',
+    },
+    concepts: {
+      chiefComplaint: {
+        _type: Type.Array,
+        _elements: { _type: Type.ConceptUuid },
+        _default: ['160531AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'],
+        _description: 'Free-text concepts shown as the reason for today\'s visit (latest wins).',
+      },
+      plan: {
+        _type: Type.Array,
+        _elements: { _type: Type.ConceptUuid },
+        _default: ['162169AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA'],
+        _description: 'Free-text concepts shown as the plan / note from the last visit (latest wins).',
+      },
+      systolic: { _type: Type.ConceptUuid, _default: '5085AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' },
+      diastolic: { _type: Type.ConceptUuid, _default: '5086AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' },
+      pulse: { _type: Type.ConceptUuid, _default: '5087AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' },
+      temperature: { _type: Type.ConceptUuid, _default: '5088AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' },
+      spo2: { _type: Type.ConceptUuid, _default: '5092AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' },
+      respiratoryRate: { _type: Type.ConceptUuid, _default: '5242AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' },
+      weight: { _type: Type.ConceptUuid, _default: '5089AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' },
+      height: { _type: Type.ConceptUuid, _default: '5090AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA' },
+    },
+    imaging: {
+      impressionConcept: {
+        _type: Type.String,
+        _default: '',
+        _description: 'Free-text concept of the radiology report\'s impression. Empty: the Imaging panel says no reports.',
+      },
+      findingsConcept: {
+        _type: Type.String,
+        _default: '',
+        _description: 'Free-text concept of the radiology report\'s findings (shown folded).',
+      },
+      orderTypeUuid: {
+        _type: Type.String,
+        _default: 'c19c8e82-8b8d-4b4e-b1ff-3f09890b2db3',
+        _description: 'Imaging order type, used to name the test a report belongs to.',
+      },
+      viewerUrl: {
+        _type: Type.String,
+        _default: '/ohif/viewer',
+        _description:
+          'Image viewer (OHIF) the eye button opens, with ?StudyInstanceUIDs=<order accession number>. Same setting as ohifViewerUrl of the imaging orders app.',
+      },
+    },
   },
   consult: {
     enabled: {
@@ -246,14 +318,16 @@ export const esmPatientChartSchema = {
         orderTypeUuid: { _type: Type.String, _default: '' },
       },
       _default: [
+        // Diagnosis note first (the main action), then the doctor's flow:
+        // measure → history & exam → investigate → treat.
+        // The order basket stays reachable from the side rail, so it has no dock button.
         { label: 'Diagnosis note', workspace: 'visit-notes-form-workspace', primary: true },
-        { label: 'Prescribe', workspace: 'add-drug-order' },
+        { label: 'Vitals', workspace: 'patient-vitals-biometrics-form-workspace' },
+        { label: 'Forms', workspace: 'clinical-forms-workspace' },
         { label: 'Lab', workspace: 'add-lab-order', orderTypeUuid: '52a447d3-a64a-11e3-9aeb-50e549534c5e' },
         { label: 'Imaging', workspace: 'add-imaging-order-workspace', orderTypeUuid: 'c19c8e82-8b8d-4b4e-b1ff-3f09890b2db3' },
+        { label: 'Prescribe', workspace: 'add-drug-order' },
         { label: 'Procedure', workspace: 'add-procedures-order', orderTypeUuid: '4237a01f-29c5-4167-9d8e-96d6e590aa33' },
-        { label: 'Order basket', workspace: 'order-basket' },
-        { label: 'Forms', workspace: 'clinical-forms-workspace' },
-        { label: 'Vitals', workspace: 'patient-vitals-biometrics-form-workspace' },
       ],
       _description:
         'Dock buttons, left to right. "workspace" is a workspace name; "orderTypeUuid" is passed to order workspaces that need it (lab, imaging, procedure). All of them need an active visit.',
@@ -348,10 +422,34 @@ export interface ChartConfig {
     }>;
   }>;
   otherConceptUuid: string;
+  itemsOverview: { showMedicines: boolean };
   drugOrderTypeUUID: string;
   deathDateConceptUuid: string;
   causeOfDeathConceptUuid: string;
   menuPosition: 'side' | 'top';
+  doctorSnapshot: {
+    labResultCount: number;
+    labReportEncounterTypeUuid: string;
+    labCatalogueConcept: string;
+    concepts: {
+      chiefComplaint: Array<string>;
+      plan: Array<string>;
+      systolic: string;
+      diastolic: string;
+      pulse: string;
+      temperature: string;
+      spo2: string;
+      respiratoryRate: string;
+      weight: string;
+      height: string;
+    };
+    imaging: {
+      impressionConcept: string;
+      findingsConcept: string;
+      orderTypeUuid: string;
+      viewerUrl: string;
+    };
+  };
   consult: {
     enabled: boolean;
     workspacesAsPopup: boolean;

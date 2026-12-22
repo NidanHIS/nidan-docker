@@ -247,3 +247,13 @@ export const itemsOverview = getAsyncLifecycle(() => import('./items/items-overv
   featureName: 'nidan-items-overview',
   moduleName,
 });
+
+export const labReportModal = getAsyncLifecycle(() => import('./snapshot/lab-report.modal'), {
+  featureName: 'nidan-lab-report',
+  moduleName,
+});
+
+export const doctorSnapshot = getAsyncLifecycle(() => import('./snapshot/snapshot.component'), {
+  featureName: 'nidan-doctor-snapshot',
+  moduleName,
+});

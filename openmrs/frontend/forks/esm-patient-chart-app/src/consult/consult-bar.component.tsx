@@ -78,7 +78,9 @@ export const ConsultBar: React.FC<Props> = ({ patientUuid }) => {
         )}
         {alerts.activeMeds != null && (
           <span className={styles.chip}>
-            {t('activeMedicines', '{{count}} active medicines', { count: alerts.activeMeds })}
+            {alerts.activeMeds === 1
+              ? t('activeMedicineOne', '1 active medicine')
+              : t('activeMedicinesCount', '{{n}} active medicines', { n: alerts.activeMeds })}
           </span>
         )}
         {mine && (

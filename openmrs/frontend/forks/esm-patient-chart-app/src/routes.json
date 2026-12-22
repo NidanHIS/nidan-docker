@@ -217,6 +217,17 @@
       "component": "itemsOverview",
       "online": true,
       "offline": false
+    },
+    {
+      "name": "nidan-doctor-snapshot",
+      "slot": "patient-chart-summary-dashboard-slot",
+      "order": 0,
+      "component": "doctorSnapshot",
+      "online": true,
+      "offline": false,
+      "meta": {
+        "fullWidth": true
+      }
     }
   ],
   "featureFlags": [
@@ -259,6 +270,10 @@
     {
       "name": "visit-context-switcher",
       "component": "visitContextSwitcherModal"
+    },
+    {
+      "name": "nidan-lab-report-modal",
+      "component": "labReportModal"
     }
   ],
   "pages": [

@@ -7,7 +7,7 @@
         "remove": ["patient-vitals-info"]
       },
       "patient-chart-vitals-slot": {
-        "add": ["patient-vitals-info"]
+        "remove": ["patient-vitals-info"]
       },
       "patient-chart-dashboard-slot": {
         "remove": [
@@ -94,25 +94,35 @@
         ]
       },
       "patient-chart-summary-dashboard-slot": {
-        "add": [
-          "patient-orders-dashboard"
-        ],
         "remove": [
           "vitals-overview-widget",
           "biometrics-overview-widget",
           "past-medications-widget",
           "conditions-overview-widget",
-          "active-medications-widget"
-        ],
-        "order": [
-          "nidan-items-overview",
-          "active-forms-overview-widget",
+          "active-medications-widget",
           "diagnosis-overview-widget",
-          "patient-orders-dashboard",
           "visit-overview-widget",
           "encounter-overview-widget"
+        ],
+        "order": [
+          "nidan-doctor-snapshot",
+          "nidan-items-overview",
+          "active-forms-overview-widget"
         ]
       }
+    },
+    "itemsOverview": {
+      "showMedicines": false
+    },
+    "doctorSnapshot": {
+      "concepts": {
+        "chiefComplaint": ["e32add25-df38-4b2b-85e8-709633467ce2", "160531AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA"]
+      },
+      "imaging": {
+        "impressionConcept": "b7d12c33-8056-4ae6-9fa2-7863bb196624",
+        "findingsConcept": "c9f9916b-75d2-467c-a9ba-8aeea2d5526f"
+      },
+      "labCatalogueConcept": "8904fa2b-6a8f-437d-89ec-6fce3cd99093"
     }
   },
   "@trigonal/esm-ward-app": {

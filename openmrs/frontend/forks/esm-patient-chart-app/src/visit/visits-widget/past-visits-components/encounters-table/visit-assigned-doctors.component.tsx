@@ -66,7 +66,7 @@ const VisitAssignedDoctorsTable: React.FC<VisitAssignedDoctorsTableProps> = ({ v
   if (assignedDoctorRows.length === 0) {
     return (
       <EmptyState
-        displayText={t('assignedDoctors', 'assigned doctors')}
+        displayText={t('assignedDoctors_lower', 'assigned doctors')}
         headerTitle={t('assignedDoctors', 'Assigned doctors')}
       />
     );

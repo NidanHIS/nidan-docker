@@ -153,26 +153,28 @@ const ItemsOverview: React.FC<Props> = ({ patientUuid, patient: patientProp }) =
             ))}
           </ItemList>
 
-          <ItemList
-            title={t('activeMedicines', 'Active medicines')}
-            count={meds.items.length}
-            loading={meds.isLoading}
-            error={meds.error}
-            onAdd={addMedication}
-            addLabel={t('prescribe', 'Prescribe')}
-            empty={t('noActiveMedicines', 'No active medicines')}
-          >
-            {meds.items.map((m) => (
-              <Row
-                key={m.uuid}
-                selected={isSel('med', m.uuid)}
-                onClick={() => toggle({ kind: 'med', id: m.uuid })}
-                name={m.drug?.display}
-                meta={doseLine(m)}
-                badge={<span className={styles.metaDate}>{fmtDate(m.dateActivated)}</span>}
-              />
-            ))}
-          </ItemList>
+          {config.itemsOverview.showMedicines && (
+            <ItemList
+              title={t('activeMedicines', 'Active medicines')}
+              count={meds.items.length}
+              loading={meds.isLoading}
+              error={meds.error}
+              onAdd={addMedication}
+              addLabel={t('prescribe', 'Prescribe')}
+              empty={t('noActiveMedicines', 'No active medicines')}
+            >
+              {meds.items.map((m) => (
+                <Row
+                  key={m.uuid}
+                  selected={isSel('med', m.uuid)}
+                  onClick={() => toggle({ kind: 'med', id: m.uuid })}
+                  name={m.drug?.display}
+                  meta={doseLine(m)}
+                  badge={<span className={styles.metaDate}>{fmtDate(m.dateActivated)}</span>}
+                />
+              ))}
+            </ItemList>
+          )}
         </div>
 
         {hasDetail && (
@@ -568,7 +570,7 @@ function MedicationCard({
         [t('duration', 'Duration'), duration],
         [t('quantity', 'Quantity'), qty],
         [t('refills', 'Refills'), order.numRefills != null ? String(order.numRefills) : ''],
-        [t('indication', 'Reason'), order.orderReasonNonCoded],
+        [t('medicineReason', 'Reason'), order.orderReasonNonCoded],
         [t('started', 'Started'), started],
         [t('ends', 'Ends'), fmtDate(order.autoExpireDate)],
         [t('orderNumber', 'Order no.'), order.orderNumber],
